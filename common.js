@@ -22,7 +22,7 @@ function closePl(){const p=$('pl');p.classList.remove('on');p.querySelector('.bo
 $('pl').onclick=closePl;
 function play(i){const id=typeof i=='number'?V[i][2]:i,t=R[id]||'';if(id=='LIVE'){openLive();return}let s='';if(/^[\w-]{11}$/.test(id))s=id;else if(id.length>11)s='videoseries?list='+id;
 $('pl').querySelector('.box').innerHTML=(s?`<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/${s}${s.includes('?')?'&':'?'}autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<div class="th g0"><span>▶ ${esc(t)}</span></div>`)+`<div class="vb"><h3>${esc(t)}</h3>${s?'':'<p>வீடியோ விரைவில் சேர்க்கப்படும்.</p>'}<button class="w" onclick="closePl()" style="width:100%">மூடு</button></div>`;$('pl').classList.add('on')}
-function openLive(){window.open('https://www.youtube.com/@IraioliTV/live','_blank','noopener')}
+function openLive(){if(document.body.dataset.p=='lives'){const w=$('watch');if(w){w.scrollIntoView({behavior:'smooth'});watchLive()}}else location.href='lives.html#watch'}
 function shVideo(id){const u='https://youtu.be/'+id;if(navigator.share)navigator.share({title:R[id]||'இறை ஒளி',url:u}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>alert('Link copy ஆனது: '+u));else alert(u)}
 function lk(b){const u=b.querySelector('u'),on=b.classList.toggle('d');u.textContent=on?1:0}
 function sh(t){const u=location.href;if(navigator.share)navigator.share({title:'இறை ஒளி',url:u}).catch(()=>{});else alert('Share: WhatsApp · Facebook · Copy Link')}
