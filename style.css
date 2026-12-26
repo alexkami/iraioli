@@ -4,7 +4,7 @@
 body{background:var(--bg);color:var(--tx);font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
 header{padding:12px 16px;text-align:center}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.logo img{height:48px;width:auto;max-width:96px;object-fit:contain;background:transparent}
+.logo img{height:72px;width:auto;max-width:280px;object-fit:contain;border-radius:14px}
 .slogan{margin:8px 0 0;background:var(--g);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
 .live{display:flex;align-items:center;gap:10px;margin:10px 16px;color:var(--tx);font-weight:700;background:var(--card);border:2px solid #e11d48;border-radius:20px;padding:10px 14px;box-shadow:var(--sh);cursor:pointer}
 .badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:14px 14px 14px 3px;padding:4px 10px;font-weight:800;font-size:13px;color:#e11d48;border:1px solid #ffd5de;animation:bl 1s infinite}
