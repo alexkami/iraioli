@@ -15,6 +15,11 @@
 <button class="chip" id="tab-representative" onclick="showTab('representative')">⛪ பங்கு பிரதிநிதி · Representative</button>
 </div>
 
+<div class="card" id="rights"><h3>🔐 யாருக்கு என்ன control?</h3>
+<p><b>🛡️ Admin:</b> எல்லாம் — representative approve/reject, news post control (approve/delete), category select, live create, editor/representative rights கொடுக்க/எடுக்க.</p>
+<p><b>✍️ Editorial:</b> news post பண்ணலாம், representative post read பண்ணி accept/reject, response கொடுக்கலாம், category select. Live create admin அனுமதி இருந்தா மட்டும்.</p>
+<p><b>⛪ Representative:</b> register → admin approve பண்ணின பிறகு தான் login. News post பண்ணலாம் (editorial approve பண்ணின பிறகு publish), category + photo கட்டாயம். <b>Creator ஆக approve ஆன பிறகு தான் live கொடுக்க முடியும்.</b></p>
+<p><small>இப்ப demo: இந்த device-இல் மட்டும். உண்மையான control server backend வந்த பிறகு.</small></p></div>
 <div id="pane-admin" class="card">
 <h2>🛡️ நிர்வாகி · Admin Login</h2>
 <form onsubmit="return loginAs(event,'admin','a')">
