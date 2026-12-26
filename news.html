@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>செய்திகள் — இறை ஒளி</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body data-p="news">
+<header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
+<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இருந்தால் YouTube-இல் பார்க்க தொடவும்</span></div>
+<main>
+<section class="tab on" id="news">
+<h2>📰 செய்திகள்</h2>
+<div class="card editor-only" style="display:none"><b>✍️ செய்தி சேர் · Add News</b>
+<form onsubmit="return addNews(event)"><input id="ntitle" placeholder="செய்தி தலைப்பு · News title" required><textarea id="ntext" placeholder="செய்தி · News text" rows="4" required></textarea><button class="w" type="submit" style="width:100%">செய்தி வெளியிடு · Publish News</button></form>
+<small style="color:var(--mu)">பிரதிநிதி செய்திகள் Editorial மதிப்பாய்வுக்குப் பிறகு வெளிவரும்.</small></div>
+<div class="card"><b>⛪ பங்கு பிரதிநிதி பதிவு · Parish Representative Registration</b>
+<p><small style="color:var(--mu)">உங்கள் பங்கு / தேவாலய செய்திகளை போட பதிவு செய்யுங்கள். Admin ஒப்புதலுக்குப் பிறகு Representative login செய்து செய்தி போடலாம்.<br>இது static demo: பதிவுகளும் செய்திகளும் இந்த device / browser-இல் மட்டும் சேமிக்கப்படும். உண்மையான பலர் பயன்படுத்தும் முறைக்கு server தேவை. This is a static demo saved on this device only; real multi-user use needs a server.</small></p>
+<form onsubmit="return registerRep(event)"><input id="rname" placeholder="பெயர் · Your name" required><input id="rparish" placeholder="பங்கு / தேவாலயம் · Parish / Church" required><input id="rplace" placeholder="இடம் · Place" required><input id="rcontact" placeholder="Phone / Email" required><button class="w" type="submit" style="width:100%">பதிவு செய் · Register</button></form></div>
+<div class="card admin-only" style="display:none"><b>🛠 Admin — பிரதிநிதி பதிவுகள் · Registrations</b><div id="reglist"></div></div>
+<div id="newslist"></div>
+</section>
+</main>
+<nav id="nv"></nav>
+<div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
+<script src="common.js"></script>
+</body></html>

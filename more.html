@@ -7,15 +7,20 @@
 <main>
 <section class="tab on" id="more">
 <h2>⚙️ மேலும்</h2>
-<div class="card"><b>❤️ My List</b><div id="ml" style="color:var(--mu);font-size:13px">இன்னும் எதுவும் சேர்க்கவில்லை.</div></div>
+<div class="card"><b id="mlt">❤️ My List</b><div id="ml" style="color:var(--mu);font-size:13px">இன்னும் எதுவும் சேர்க்கவில்லை.</div></div>
 <div class="card"><b>▶ YouTube Playlists</b>
 <div class="bk" onclick="play('PLZbHjIquWOiQ')"><span>அன்றாட நற்செய்தி</span><span>Daily Gospel ›</span></div>
 <div class="bk" onclick="play('PLKJJ3Ywb7RMQ')"><span>இன்றைய புனிதர்</span><span>Saint of the Day ›</span></div>
 <div class="bk" onclick="play('PLZ1wtBju5K8E')"><span>வேதாகமக் கதைகள்</span><span>Bible Stories ›</span></div></div>
+<div class="card admin-only" style="display:none"><b>🛠 Admin — Add / Edit Video</b>
+<form onsubmit="return addVideo(event)"><input type="hidden" id="vedit" value="-1"><input id="vtitle" placeholder="Video title" required><input id="vlink" placeholder="YouTube link / ID" required><button class="w" type="submit" style="width:100%">Save Video</button></form>
+<div id="adminVideos"></div></div>
+<div class="card admin-only" style="display:none"><b>🛠 Admin — பிரதிநிதி பதிவுகள் · Registrations</b><div id="reglist"></div></div>
+<div class="card editor-only" style="display:none"><b>📰 செய்தி சேர் · Add News</b>
+<form onsubmit="return addNews(event)"><input id="ntitle" placeholder="செய்தி தலைப்பு · News title" required><textarea id="ntext" placeholder="செய்தி · News text" rows="4" required></textarea><button class="w" type="submit" style="width:100%">செய்தி வெளியிடு · Publish News</button></form></div>
 </section>
 </main>
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
-
 <script src="common.js"></script>
-<script>try{const f=JSON.parse(localStorage.getItem('f')||'[]');if(f.length)$('ml').innerHTML=f.map(id=>`<div class="bk" onclick="play('${id}')"><span>${esc(localStorage.getItem('t_'+id)||id)}</span><span>›</span></div>`).join('')}catch(e){}</script></body></html>
+<script>renderMyList()</script></body></html>
