@@ -1,29 +1,55 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><title>பைபிள் — இறை ஒளி</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css"></head><body data-p="bible">
+<link rel="stylesheet" href="style.css"><style>.rd p{line-height:1.85;font-size:17px;margin:0 0 10px}.rd h3{margin:16px 0 6px;color:var(--rose)}.src{font-size:12px;color:var(--mu)}</style></head><body data-p="bible">
 <header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை: இன்றைய திருப்பலி — பார்க்க தொடவும்</span></div>
 <main>
 <section class="tab on" id="bible">
-<h2>📚 பைபிள்</h2>
-<a class="card" href="https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><b>📖 திருவிவிலியம் — Catholic Tamil Bible</b><br><small style="color:var(--mu)">தமிழ் விக்கிமூலம் · அனைத்து நூல்களையும் படிக்க தொடவும்</small></a>
-<input id="bs" placeholder="நூலைத் தேடுக… Search a book" oninput="books()">
-<div class="chips"><button class="chip on" id="ot" onclick="tt('OT')">Old Testament · 46</button><button class="chip" id="nt" onclick="tt('NT')">New Testament · 27</button></div>
-<div id="bl"></div>
+<h2>📚 திருவிவிலியம்</h2>
+<input id="bs" placeholder="நூலைத் தேடுக…" oninput="books()">
+<div id="bl"><div class="card">ஏற்றுகிறது… (Loading)</div></div>
+<p class="src">விவிலிய உரை: <a href="https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener">தமிழ் விக்கிமூலம் — திருவிவிலியம்</a> (இணைய இணைப்பு தேவை)</p>
 </section>
 </main>
 <nav id="nv"></nav>
 <div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
 
 <script src="common.js"></script>
-<script>/* bible */
-const OT="Genesis|தொடக்க நூல்|50,Exodus|விடுதலைப் பயணம்|40,Leviticus|லேவியர்|27,Numbers|எண்ணிக்கை|36,Deuteronomy|இணைச் சட்டம்|34,Joshua|யோசுவா|24,Judges|நீதித் தலைவர்கள்|21,Ruth|ரூத்து|4,1 Samuel||31,2 Samuel||24,1 Kings||22,2 Kings||25,1 Chronicles||29,2 Chronicles||36,Ezra||10,Nehemiah||13,Tobit||14,Judith||16,Esther||10,1 Maccabees||16,2 Maccabees||15,Job||42,Psalms|சங்கீதம்|150,Proverbs|நீதிமொழிகள்|31,Ecclesiastes||12,Song of Songs||8,Wisdom||19,Sirach||51,Isaiah|எசாயா|66,Jeremiah|எரேமியா|52,Lamentations||5,Baruch||6,Ezekiel|எசேக்கியேல்|48,Daniel|தானியேல்|14,Hosea||14,Joel||4,Amos||9,Obadiah||1,Jonah|யோனா|4,Micah||7,Nahum||3,Habakkuk||3,Zephaniah||3,Haggai||2,Zechariah||14,Malachi||3";
-const NT="Matthew|மத்தேயு|28,Mark|மாற்கு|16,Luke|லூக்கா|24,John|யோவான்|21,Acts|திருத்தூதர் பணிகள்|28,Romans|உரோமையர்|16,1 Corinthians|1 கொரிந்தியர்|16,2 Corinthians|2 கொரிந்தியர்|13,Galatians|கலாத்தியர்|6,Ephesians|எபேசியர்|6,Philippians|பிலிப்பியர்|4,Colossians|கொலோசையர்|4,1 Thessalonians||5,2 Thessalonians||3,1 Timothy||6,2 Timothy||4,Titus||3,Philemon||1,Hebrews||13,James||5,1 Peter||5,2 Peter||3,1 John||5,2 John||1,3 John||1,Jude||1,Revelation||22";
-const P=s=>s.split(',').map(x=>x.split('|').length==3?x.split('|'):[x.split('|')[0],'',x.split('|')[2]||x.split('|')[1]]);
-const B={OT:P(OT),NT:P(NT)};let cur='OT';
-function tt(t){cur=t;$('ot').classList.toggle('on',t=='OT');$('nt').classList.toggle('on',t=='NT');books()}
-function books(){const q=$('bs').value.toLowerCase();$('bl').innerHTML=B[cur].filter(b=>(b[0]+b[1]).toLowerCase().includes(q)).map(b=>`<div class="bk" onclick='chap(${JSON.stringify(b)})'><span>${b[1]||b[0]}<br><small style="color:var(--mu)">${b[0]}</small></span><span>${b[2]} அ.</span></div>`).join('')}
-function chap(b){$('bl').innerHTML=`<button class="back" onclick="books()">← ${b[1]||b[0]}</button><a class="card" href="https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">📖 ${b[1]||b[0]} — திருவிவிலியத்தில் படிக்க</a><div class="ch">${[...Array(+b[2])].map((_,i)=>`<button onclick="alert('${b[0]} ${i+1}: Tamil text will be added soon')">${i+1}</button>`).join('')}</div>`}
-books();
+<script>
+const API='https://ta.wikisource.org/w/api.php',PRE='திருவிவிலியம்/',WIKI='https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D';
+const q=p=>fetch(API+'?'+new URLSearchParams({...p,format:'json',origin:'*'})).then(r=>r.json());
+let G={},names=[];
+function err(){$('bl').innerHTML='<div class="card">மன்னிக்கவும், விவிலிய உரையை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.<br><a href="'+WIKI+'" target="_blank" rel="noopener">திருவிவிலியம் (விக்கிமூலம்) →</a></div>'}
+async function load(){
+ try{G=JSON.parse(sessionStorage.getItem('bg')||'null')}catch(e){G=null}
+ if(!G||!Object.keys(G).length){
+  G={};let c;
+  do{const p={action:'query',list:'allpages',apprefix:PRE,aplimit:500};if(c)p.apcontinue=c;
+   const d=await q(p);
+   d.query.allpages.forEach(x=>{const t=x.title,i=t.indexOf('அதிகாரங்கள்');if(i<0)return;const k=t.slice(PRE.length,i).replace(/[\/:\s]+$/,'');(G[k]=G[k]||[]).push([t.slice(i),t])});
+   c=d.continue&&d.continue.apcontinue}while(c);
+  for(const k in G)G[k].sort((a,b)=>(+(a[0].match(/\d+/)||[0])[0])-(+(b[0].match(/\d+/)||[0])[0]));
+  try{sessionStorage.setItem('bg',JSON.stringify(G))}catch(e){}
+ }
+ if(!Object.keys(G).length)throw 0;
+ books()}
+function books(){const s=$('bs').value.trim();names=Object.keys(G).filter(k=>k.includes(s)).sort((a,b)=>a.localeCompare(b,'ta'));
+ $('bl').innerHTML=names.map((k,i)=>`<div class="bk" onclick="book(${i})"><span>${k.split('/').pop()}</span><span>${G[k].length} ›</span></div>`).join('')||'<div class="card">எதுவும் இல்லை</div>'}
+function book(i){const k=names[i];$('bl').innerHTML=`<button class="back" onclick="books()">← ${k.split('/').pop()}</button>`+G[k].map((r,j)=>`<div class="bk" onclick="rd(${i},${j})"><span>${r[0]}</span><span>›</span></div>`).join('');scrollTo(0,0)}
+async function rd(i,j){const k=names[i],r=G[k][j];$('bl').innerHTML='<div class="card">ஏற்றுகிறது…</div>';
+ try{const d=await q({action:'parse',page:r[1],prop:'text',disableeditsection:1,disablelimitreport:1,redirects:1});
+  const doc=new DOMParser().parseFromString(d.parse.text['*'],'text/html');
+  doc.querySelectorAll('script,style,.mw-editsection,.navbox,.reference').forEach(n=>n.remove());
+  const box=document.createElement('div');box.className='card rd';
+  const h=document.createElement('h3');h.textContent=k.split('/').pop()+' — '+r[0];box.appendChild(h);
+  doc.querySelectorAll('p,h2,h3,h4,li,dd').forEach(n=>{const t=n.textContent.trim();if(!t)return;const e=document.createElement(/^h/i.test(n.tagName)?'h3':'p');e.textContent=t;box.appendChild(e)});
+  const nav=document.createElement('div');nav.className='row';
+  const mk=(l,f)=>{const b=document.createElement('button');b.className='w';b.textContent=l;b.onclick=f;nav.appendChild(b)};
+  if(j>0)mk('‹ முந்தையது',()=>rd(i,j-1));
+  mk('பட்டியல்',()=>book(i));
+  if(j<G[k].length-1)mk('அடுத்தது ›',()=>rd(i,j+1));
+  $('bl').innerHTML='';$('bl').appendChild(box);$('bl').appendChild(nav);scrollTo(0,0)
+ }catch(e){err()}}
+load().catch(err);
 </script></body></html>
