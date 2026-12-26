@@ -16,7 +16,7 @@
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
 
-<script src="common.js"></script>
+<script src="common.js?v=20261226c"></script>
 <script>
 const API='https://ta.wikisource.org/w/api.php',PRE='திருவிவிலியம்/',WIKI='https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D';
 const q=p=>fetch(API+'?'+new URLSearchParams({...p,format:'json',origin:'*'})).then(r=>r.json());

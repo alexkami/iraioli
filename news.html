@@ -29,5 +29,5 @@
 </main>
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
-<script src="common.js"></script>
-</body></html>
+<script src="common.js?v=20261226c"></script>
+<script>try{const all=getNews(),ns=all.filter(x=>!x.status||x.status=='published').slice(0,8);$('newstop').innerHTML=ns.map(x=>`<div class="slide newscard" tabindex="0" onclick="openNews(${all.indexOf(x)})">${x.img?`<img src="${esc(x.img)}" alt="" style="width:100%;height:240px;object-fit:cover;border-radius:18px">`:''}<b>${esc(x.title)}</b><p>${esc((x.text||'').slice(0,140))}…</p><small>${newsMeta(x)}</small></div>`).join('');let ni=0;setInterval(()=>{const el=$('newstop');if(!el||!ns.length)return;ni=(ni+1)%ns.length;el.scrollTo({left:ni*el.clientWidth*0.85,behavior:'smooth'})},4500);const q=new URLSearchParams(location.search).get('n');if(q!==null)setTimeout(()=>openNews(+q),600)}catch(e){}</script></body></html>
