@@ -40,7 +40,7 @@ const regMatch=(r,key)=>r.key==key||r.emailKey==key;
 const approvedReg=u=>u&&getRegs().find(r=>regMatch(r,u.key)&&r.status=='approved');
 const canPostNews=u=>!!u&&(u.role=='admin'||u.role=='editorial'||(u.role=='representative'&&!!approvedReg(u)));
 const canReview=u=>!!u&&(u.role=='admin'||u.role=='editorial');
-function drawLogin(){const bar=$('loginbar');if(!bar)return;const u=curUser();bar.innerHTML=u?`<span class="uname">👤 ${esc(u.name)} <small>(${roleName(u.role)})</small></span><button class="lout" onclick="logout()">வெளியேறு · Logout</button>`:`<button class="lin" onclick="openLogin()">👤 உள்நுழை · Login</button>`}
+function drawLogin(){const bar=$('loginbar');if(!bar)return;const u=curUser();bar.innerHTML=u?`<span class="uname">👤 ${esc(u.name)} <small>(${roleName(u.role)})</small></span><button class="lout" onclick="logout()">வெளியேறு · Logout</button>`:`<button class="lin" onclick="location.href='login.html'">👤 உள்நுழை · Login</button>`}
 function drawTools(){const u=curUser(),admin=!!u&&u.role=='admin',editor=canPostNews(u);document.querySelectorAll('.admin-only').forEach(e=>e.style.display=admin?'':'none');document.querySelectorAll('.editor-only').forEach(e=>e.style.display=editor?'':'none');renderNews();renderAdminVideos();renderRegs()}
 function openLogin(){$('lg').classList.add('on');const u=curUser();if(u){$('lgname').value=u.name;$('lgcontact').value=u.contact;$('lgrole').value=u.role||'editorial'}$('lgname').focus()}
 function closeLogin(){$('lg').classList.remove('on')}
