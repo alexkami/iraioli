@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><title>உள்நுழை Login — இறை ஒளி</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css"></head><body data-p="login">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css?v=20261226d"></head><body data-p="login">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div><div id="loginbar"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
 <main>
@@ -61,7 +61,7 @@
 </main>
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
-<script src="common.js"></script>
+<script src="common.js?v=20261226d"></script>
 <script>
 function showTab(r){['admin','editorial','representative'].forEach(x=>{$('pane-'+x).style.display=x==r?'':'none';$('tab-'+x).classList.toggle('on',x==r)})}
 function loginAs(ev,role,p){ev.preventDefault();let name=$(p=='r'?'rname2':p+'name').value.trim();const contact=$(p+'contact').value.trim();const isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact),digits=contact.replace(/\D/g,'');if(name.length<2||(!isMail&&digits.length<7)){alert('பெயர் மற்றும் சரியான phone / email கொடுங்கள்.');return false}const key=contactKey(contact);let extra={};if(role=='representative'){const reg=getRegs().find(r=>regMatch(r,key));if(!reg||reg.status!='approved'){alert(reg&&reg.status=='pending'?'உங்கள் பதிவு Admin ஒப்புதலுக்காக காத்திருக்கிறது.':'ஒப்புதல் பெற்ற பிரதிநிதிகள் மட்டுமே உள்நுழைய முடியும். முதலில் பதிவு செய்யுங்கள்.');return false}name=reg.name;extra={parish:reg.parish,place:reg.place,photo:reg.photo||'',bio:reg.bio||''}}try{localStorage.setItem('io_user',JSON.stringify({name,contact,key,role,...extra}))}catch(e){}drawLogin();alert('வணக்கம் '+name+'! '+roleName(role));location.href=role=='representative'?'news.html':'more.html';return false}
