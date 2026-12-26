@@ -9,16 +9,16 @@
 <h2>⚙️ மேலும்</h2>
 <div class="card"><b>❤️ My List</b><div id="ml" style="color:var(--mu);font-size:13px">இன்னும் எதுவும் சேர்க்கவில்லை.</div></div>
 <div class="card"><b>▶ YouTube Playlists</b>
-<div class="bk"><span>அன்றாட நற்செய்தி</span><span>Daily Gospel</span></div>
-<div class="bk"><span>இன்றைய புனிதர்</span><span>Saint of the Day</span></div>
-<div class="bk"><span>வேதாகமக் கதைகள்</span><span>Bible Stories</span></div></div>
+<div class="bk" onclick="play('PLZbHjIquWOiQ')"><span>அன்றாட நற்செய்தி</span><span>Daily Gospel ›</span></div>
+<div class="bk" onclick="play('PLKJJ3Ywb7RMQ')"><span>இன்றைய புனிதர்</span><span>Saint of the Day ›</span></div>
+<div class="bk" onclick="play('PLZ1wtBju5K8E')"><span>வேதாகமக் கதைகள்</span><span>Bible Stories ›</span></div></div>
 <div class="card"><b>🔐 Admin — புதிய நாள் / நேரலை சேர்க்க</b>
 <input placeholder="Video title (தமிழ்)"><input placeholder="YouTube link"><select><option>Gospel 6:00</option><option>Saint 7:00</option><option>Story 8:00</option><option>Live</option></select>
 <div class="row"><button class="w" onclick="alert('முழு செயலியில் சேமிக்கப்படும்')">Add</button><button class="lk">Go Live</button><button class="sh">End</button></div></div>
 </section>
 </main>
 <nav id="nv"></nav>
-<div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
+<div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
 
 <script src="common.js"></script>
-<script>try{const f=JSON.parse(localStorage.getItem('f')||'[]');if(f.length)$('ml').innerHTML=f.map(k=>'• '+V[k][0]).join('<br>')}catch(e){}</script></body></html>
+<script>try{const f=JSON.parse(localStorage.getItem('f')||'[]');if(f.length)$('ml').innerHTML=f.map(id=>`<div class="bk" onclick="play('${id}')"><span>${esc(localStorage.getItem('t_'+id)||id)}</span><span>›</span></div>`).join('')}catch(e){}</script></body></html>

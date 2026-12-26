@@ -12,15 +12,15 @@
 </section>
 </main>
 <nav id="nv"></nav>
-<div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
+<div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
 
 <script src="common.js"></script>
-<script>/* lives */
-const L=[];for(let i=0;i<30;i++)L.push({t:i==0?'நேரலை திருப்பலி':i==1?'நாளை திருப்பலி':'திருப்பலி மறுஒளிபரப்பு '+i,d:i==0?'LIVE':i==1?'Scheduled':(2+Math.floor(i*1))+' Oct–Nov 2026',k:i==0?'live':i==1?'sched':'prev'});
-let f='all';
+<script>
+let L=[{t:R.LIVE,d:'LIVE',k:'live',id:'LIVE'}],f='all';
 const F=[['all','All lives'],['ls','Live & Scheduled'],['prev','Previous']];
 $('lf').innerHTML=F.map(x=>`<button class="chip ${x[0]=='all'?'on':''}" onclick="lfil('${x[0]}',this)">${x[1]}</button>`).join('');
 function lfil(x,b){f=x;[...$('lf').children].forEach(c=>c.classList.toggle('on',c==b));lr()}
-function lr(){const a=L.filter(l=>f=='all'||(f=='prev'?l.k=='prev':l.k!='prev'));let h='';for(let p=0;p<a.length;p+=4)h+=`<div class="slide"><div class="grid l">${a.slice(p,p+4).map((l,j)=>`<div class="mini"><div class="th g${(p+j)%4}" onclick="${l.k=='live'?'openLive()':'play(0)'}"><span>${l.k=='live'?'🔴 LIVE':l.k=='sched'?'⏰':'▶'}</span></div><div class="t"><b>${l.t}</b><br>${l.d}<div class="row" style="margin-top:6px"><button class="lk" style="padding:4px 10px" onclick="event.stopPropagation();lk(this)">♥ <u>0</u></button><button class="sh" style="padding:4px 10px" onclick="event.stopPropagation();sh('live')">↗</button></div></div></div>`).join('')}</div></div>`;$('ls').innerHTML=h;$('ld').innerHTML=[...Array(Math.ceil(a.length/4))].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');$('ls').scrollLeft=0}
+function lr(){const a=L.filter(l=>f=='all'||(f=='prev'?l.k=='prev':l.k!='prev'));let h='';for(let p=0;p<a.length;p+=4)h+=`<div class="slide"><div class="grid l">${a.slice(p,p+4).map((l,j)=>`<div class="mini">${tile(l.id,l.k=='live'?'🔴 LIVE':'▶',p+j)}<div class="t"><b>${esc(l.t)}</b><br>${l.d}<div class="row" style="margin-top:6px"><button class="lk" style="padding:4px 10px" onclick="lk(this)">♥ <u>0</u></button><button class="sh" style="padding:4px 10px" onclick="sh('live')">↗</button></div></div></div>`).join('')}</div></div>`;$('ls').innerHTML=h;$('ld').innerHTML=[...Array(Math.ceil(a.length/4))].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');$('ls').scrollLeft=0}
 lr();auto($('ls'),$('ld'),3000);
+feed('channel_id='+CH).then(it=>{it.forEach(x=>R[x[1]]=x[0]);L=L.concat(it.map(x=>({t:x[0],d:(x[2]||'').slice(0,10),k:'prev',id:x[1]})));lr()});
 </script></body></html>
