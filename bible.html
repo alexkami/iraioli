@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><title>பைபிள் — இறை ஒளி</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css"><style>.rd p{line-height:1.85;font-size:17px;margin:0 0 10px}.rd h3{margin:16px 0 6px;color:var(--rose)}.src{font-size:12px;color:var(--mu)}</style></head><body data-p="bible">
+<link rel="stylesheet" href="style.css"><style>.rd{background:linear-gradient(180deg,#fffdf4,#fff7df);color:#2b2118;border:2px solid #d9b96a;border-radius:10px;padding:26px 22px;box-shadow:inset 0 0 0 6px #fffdf4,inset 0 0 0 8px #e8d49a,0 10px 28px rgba(0,0,0,.18);max-width:860px;margin:14px auto}.rd p{line-height:2;font-size:var(--bfs,20px);margin:0 0 12px;text-align:justify}.rd h3{margin:18px 0 8px;color:#8a1f3d;font-size:calc(var(--bfs,20px) + 4px);text-align:center}.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:10px;margin:12px 0}.chgrid button{min-height:56px;font-size:18px;font-weight:800;border-radius:14px;border:2px solid var(--g);background:var(--surface,#fff);color:inherit;cursor:pointer}.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}@media(min-width:900px){.rd p{font-size:var(--bfs,22px)}}@media(min-width:1600px){.rd{max-width:1100px}.rd p{font-size:var(--bfs,28px);line-height:2.05}}.src{font-size:12px;color:var(--mu)}</style></head><body data-p="bible">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
 <main>
 <section class="tab on" id="bible">
-<h2>📚 திருவிவிலியம்</h2>
+<h2>📖 திருவிவிலியம்</h2><p>பழைய ஏற்பாடு · புதிய ஏற்பாடு — எல்லா நூல்களும், அதிகாரங்களும், வசனங்களும். திருப்பாடல்கள் உட்பட.</p><div class="chips"><button class="chip" onclick="psalms()">🎵 திருப்பாடல்கள்</button><button class="chip" onclick="font(-2)">A− சிறிய எழுத்து</button><button class="chip" onclick="font(2)">A+ பெரிய எழுத்து</button></div>
 <div class="chips"><button class="chip on" id="ot" onclick="tt('OT')">பழைய ஏற்பாடு</button><button class="chip" id="nt" onclick="tt('NT')">புதிய ஏற்பாடு</button></div>
 <input id="bs" placeholder="நூலைத் தேடுக…" oninput="books()">
 <div id="bl"><div class="card">ஏற்றுகிறது… (Loading)</div></div>
@@ -40,8 +40,8 @@ async function load(){
  if(!Object.keys(G).length)throw 0;
  books()}
 function books(){const s=$('bs').value.trim();names=Object.keys(G).filter(k=>(isNT(k)?'NT':'OT')==cur&&k.includes(s));names.sort(cur=='NT'?(a,b)=>ord(a)-ord(b):(a,b)=>a.localeCompare(b,'ta'));
- $('bl').innerHTML=names.map((k,i)=>`<div class="bk" onclick="book(${i})"><span>${k.split('/').pop()}</span><span>${G[k].length} ›</span></div>`).join('')||'<div class="card">எதுவும் இல்லை</div>'}
-function book(i){const k=names[i];$('bl').innerHTML=`<button class="back" onclick="books()">← ${k.split('/').pop()}</button>`+G[k].map((r,j)=>`<div class="bk" onclick="rd(${i},${j})"><span>${r[0]}</span><span>›</span></div>`).join('');scrollTo(0,0)}
+ $('bl').innerHTML='<p><b>'+names.length+' நூல்கள்</b></p><div class="bookgrid">'+names.map((k,i)=>`<div class="bk" tabindex="0" onclick="book(${i})"><span>📖 ${k.split('/').pop()}</span><span>${G[k].length} ›</span></div>`).join('')+'</div>'||'<div class="card">எதுவும் இல்லை</div>'}
+function book(i){const k=names[i];$('bl').innerHTML=`<button class="back" onclick="books()">← ${k.split('/').pop()}</button>`+'<div class="chgrid">'+G[k].map((r,j)=>`<button onclick="rd(${i},${j})">${r[0].replace('அதிகாரங்கள்','').replace('அதிகாரம்','').trim()}</button>`).join('')+'</div>';scrollTo(0,0)}
 async function rd(i,j){const k=names[i],r=G[k][j];$('bl').innerHTML='<div class="card">ஏற்றுகிறது…</div>';
  try{const d=await q({action:'parse',page:r[1],prop:'text',disableeditsection:1,disablelimitreport:1,redirects:1});
   const doc=new DOMParser().parseFromString(d.parse.text['*'],'text/html');
@@ -56,5 +56,8 @@ async function rd(i,j){const k=names[i],r=G[k][j];$('bl').innerHTML='<div class=
   if(j<G[k].length-1)mk('அடுத்தது ›',()=>rd(i,j+1));
   $('bl').innerHTML='';$('bl').appendChild(box);$('bl').appendChild(nav);scrollTo(0,0)
  }catch(e){err()}}
+function font(d){let v=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--bfs'))||20;v=Math.max(16,Math.min(36,v+d));document.documentElement.style.setProperty('--bfs',v+'px');try{localStorage.setItem('io_bfs',v)}catch(e){}}
+try{const v=localStorage.getItem('io_bfs');if(v)document.documentElement.style.setProperty('--bfs',v+'px')}catch(e){}
+function psalms(){tt('OT');const i=names.findIndex(k=>/திருப்பாடல்/.test(k));if(i>=0)book(i);else $('bs').value='திருப்பாடல்',books()}
 load().catch(err);
 </script></body></html>
