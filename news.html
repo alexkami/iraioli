@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><title>செய்திகள் — இறை ஒளி</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css?v=20261226d"></head><body data-p="news">
+<link rel="stylesheet" href="style.css?v=20261226p"></head><body data-p="news">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
 <main>
@@ -29,5 +29,5 @@
 </main>
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
-<script src="common.js?v=20261226d"></script>
+<script src="common.js?v=20261226p"></script>
 <script>try{const all=getNews(),ns=all.filter(x=>!x.status||x.status=='published').slice(0,8);$('newstop').innerHTML=ns.map(x=>`<div class="slide newscard" tabindex="0" onclick="openNews(${all.indexOf(x)})">${x.img?`<img src="${esc(x.img)}" alt="" style="width:100%;height:240px;object-fit:cover;border-radius:18px">`:''}<b>${esc(x.title)}</b><p>${esc((x.text||'').slice(0,140))}…</p><small>${newsMeta(x)}</small></div>`).join('');let ni=0;setInterval(()=>{const el=$('newstop');if(!el||!ns.length)return;ni=(ni+1)%ns.length;el.scrollTo({left:ni*el.clientWidth*0.85,behavior:'smooth'})},4500);const q=new URLSearchParams(location.search).get('n');if(q!==null)setTimeout(()=>openNews(+q),600)}catch(e){}</script></body></html>
