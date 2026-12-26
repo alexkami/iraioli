@@ -7,6 +7,7 @@
 <main>
 <section class="tab on" id="bible">
 <h2>📚 பைபிள்</h2>
+<a class="card" href="https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none"><b>📖 திருவிவிலியம் — Catholic Tamil Bible</b><br><small style="color:var(--mu)">தமிழ் விக்கிமூலம் · அனைத்து நூல்களையும் படிக்க தொடவும்</small></a>
 <input id="bs" placeholder="நூலைத் தேடுக… Search a book" oninput="books()">
 <div class="chips"><button class="chip on" id="ot" onclick="tt('OT')">Old Testament · 46</button><button class="chip" id="nt" onclick="tt('NT')">New Testament · 27</button></div>
 <div id="bl"></div>
@@ -23,6 +24,6 @@ const P=s=>s.split(',').map(x=>x.split('|').length==3?x.split('|'):[x.split('|')
 const B={OT:P(OT),NT:P(NT)};let cur='OT';
 function tt(t){cur=t;$('ot').classList.toggle('on',t=='OT');$('nt').classList.toggle('on',t=='NT');books()}
 function books(){const q=$('bs').value.toLowerCase();$('bl').innerHTML=B[cur].filter(b=>(b[0]+b[1]).toLowerCase().includes(q)).map(b=>`<div class="bk" onclick='chap(${JSON.stringify(b)})'><span>${b[1]||b[0]}<br><small style="color:var(--mu)">${b[0]}</small></span><span>${b[2]} அ.</span></div>`).join('')}
-function chap(b){$('bl').innerHTML=`<button class="back" onclick="books()">← ${b[0]}</button><div class="ch">${[...Array(+b[2])].map((_,i)=>`<button onclick="alert('${b[0]} ${i+1}: Tamil text will be added soon')">${i+1}</button>`).join('')}</div>`}
+function chap(b){$('bl').innerHTML=`<button class="back" onclick="books()">← ${b[1]||b[0]}</button><a class="card" href="https://ta.wikisource.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D" target="_blank" rel="noopener" style="display:block;color:inherit;text-decoration:none">📖 ${b[1]||b[0]} — திருவிவிலியத்தில் படிக்க</a><div class="ch">${[...Array(+b[2])].map((_,i)=>`<button onclick="alert('${b[0]} ${i+1}: Tamil text will be added soon')">${i+1}</button>`).join('')}</div>`}
 books();
 </script></body></html>
