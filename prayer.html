@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>செபம் — இறை ஒளி</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body data-p="prayer">
+<header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
+<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை: இன்றைய திருப்பலி — பார்க்க தொடவும்</span></div>
+<main>
+<section class="tab on" id="prayer">
+<h2>🙏 செபம்</h2>
+<div class="card"><b>🌅 காலை செபம்</b><p>இறைவா, இந்த நாளுக்காக நன்றி. என் செயல்கள் அனைத்தும் உமது ஒளியில் நடைபெறட்டும்.</p></div>
+<div class="card"><b>☀️ நண்பகல் செபம்</b><p>ஆண்டவரே, என் உழைப்பில் என்னோடு இரும்; அமைதியைத் தாரும்.</p></div>
+<div class="card"><b>🌙 இரவு செபம்</b><p>இன்றைய நாளுக்காக நன்றி. என் குடும்பத்தையும் உலகையும் காத்தருளும்.</p>
+<div class="row"><button class="lk" onclick="lk(this)">♥ <u>0</u></button><button class="sh" onclick="sh('செபம்')">பகிர்</button></div></div>
+<div class="card"><b>செபக் கோரிக்கை</b><input id="pn" placeholder="பெயர்"><textarea id="pr" rows="3" placeholder="உங்கள் செபக் கோரிக்கை…"></textarea>
+<button class="w" onclick="pm()" style="width:100%">அனுப்பு</button><p id="pmsg" style="color:var(--mu);font-size:12px">பொது நிலையான பதிப்பில் சேமிப்பு இல்லை — முழு செயலியில் சேமிக்கப்படும்.</p></div>
+</section>
+</main>
+<nav id="nv"></nav>
+<div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
+
+<script src="common.js"></script>
+<script>function pm(){$('pmsg').textContent='நன்றி — உங்கள் செபக் கோரிக்கை இந்த வருகைக்கு மட்டும் பெறப்பட்டது.';$('pr').value=''}</script></body></html>

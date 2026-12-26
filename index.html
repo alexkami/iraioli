@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>முகப்பு — இறை ஒளி</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body data-p="home">
+<header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
+<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை: இன்றைய திருப்பலி — பார்க்க தொடவும்</span></div>
+<main>
+<section class="tab on" id="home">
+<div class="tag" id="tag"></div>
+<div class="slider" id="hs"></div><div class="dots" id="hd"></div>
+<button class="big b1" onclick="go('read')"><em>📖</em><span>இன்றைய வாசகங்கள்<small>First Reading · Psalm · Gospel</small></span></button>
+<button class="big b2" onclick="go('quiz')"><em>🏆</em><span>மாதாந்திர வினாடி வினா<small>Monthly Quiz — watch, answer, win</small></span></button>
+<h2>🎬 வேதாகமக் கதைகள்</h2><div class="grid" id="stories"></div>
+</section>
+</main>
+<nav id="nv"></nav>
+<div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
+
+<script src="common.js"></script>
+<script>$('tag').textContent='இன்றைய நற்செய்தி: லூக்கா 14:15-24';
+$('hs').innerHTML=V.map((_,i)=>`<div class="slide">${vcard(i)}</div>`).join('');
+$('hd').innerHTML=V.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+const S=["நல்ல சமாரியன்","ஊதாரி மகன்","தாவீதும் கோலியாத்தும்","நோவாவின் பேழை","செங்கடலைக் கடத்தல்","யோனா","தானியேல்","யோசேப்பு","எஸ்தர் அரசி","ரூத்து","சகேயு","ஐயாயிரம் பேருக்கு உணவு"];
+$('stories').innerHTML=S.map((s,i)=>`<div class="mini"><div class="th g${i%4}" onclick="play(2)"><span>கதை ${i+1}</span></div><div class="t"><b>${s}</b></div></div>`).join('');
+auto($('hs'),$('hd'),2000);</script></body></html>

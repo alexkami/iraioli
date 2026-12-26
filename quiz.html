@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>வினாடி வினா — இறை ஒளி</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body data-p="home">
+<header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
+<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை: இன்றைய திருப்பலி — பார்க்க தொடவும்</span></div>
+<main>
+<section class="tab on" id="quiz">
+<button class="back" onclick="go('home')">← முகப்பு</button><h2>மாதாந்திர வினாடி வினா</h2>
+<div class="card"><b>முதலில் பாருங்கள்</b><div class="chips" id="qv"></div></div>
+<input id="qn" placeholder="உங்கள் பெயர்"><div id="qq"></div>
+<button class="w" style="width:100%" onclick="qs()">சமர்ப்பி Submit</button><div class="card" id="qr" style="display:none"></div>
+<h2>🏅 Monthly Winners</h2><div class="card" id="win" style="color:var(--mu)">நவம்பர் 2026 — இன்னும் பங்கேற்பாளர் இல்லை (0 submissions).</div>
+</section>
+</main>
+<nav id="nv"></nav>
+<div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
+
+<script src="common.js"></script>
+<script>/* quiz */
+const Q=[["நல்ல சமாரியன் கதையில் காயமடைந்தவருக்கு உதவியவர் யார்?","Story 1",["குரு","லேவியர்","சமாரியன்"],2],["ஐயாயிரம் பேருக்கு எத்தனை அப்பங்கள் இருந்தன?","Story 12",["ஐந்து","ஏழு","பன்னிரண்டு"],0],["யோனா எந்த மீனின் வயிற்றில் இருந்தார்?","Story 6",["பெரிய மீன்","திமிங்கிலம் அல்ல","சுறா"],0]];
+$('qv').innerHTML=V.map((v,i)=>`<button class="chip" onclick="play(${i})">▶ ${v[1]}</button>`).join('');
+$('qq').innerHTML=Q.map((q,i)=>`<div class="card q"><b>${i+1}. ${q[0]}</b><br><small>Source: ${q[1]}</small>${q[2].map((o,j)=>`<button class="opt" onclick="pick(${i},${j},this)">${o}</button>`).join('')}</div>`).join('');
+const A={};function pick(i,j,b){A[i]=j;[...b.parentNode.querySelectorAll('.opt')].forEach(x=>x.classList.remove('s'));b.classList.add('s')}
+function qs(){const n=$('qn').value.trim();if(!n){alert('பெயர் உள்ளிடுக');return}const s=Q.filter((q,i)=>A[i]===q[3]).length;$('qr').style.display='block';$('qr').innerHTML=`<b>${n}</b>, உங்கள் மதிப்பெண்: ${s}/${Q.length} <p style="color:var(--mu);font-size:12px">பொது பதிப்பில் இது இந்த வருகைக்கு மட்டும். முழு செயலியில் சேவையகத்தில் மதிப்பிடப்படும்.</p>`}
+</script></body></html>

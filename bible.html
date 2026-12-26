@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ta"><head><meta charset="utf-8"><title>பைபிள் — இறை ஒளி</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css"></head><body data-p="bible">
+<header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
+<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை: இன்றைய திருப்பலி — பார்க்க தொடவும்</span></div>
+<main>
+<section class="tab on" id="bible">
+<h2>📚 பைபிள்</h2>
+<input id="bs" placeholder="நூலைத் தேடுக… Search a book" oninput="books()">
+<div class="chips"><button class="chip on" id="ot" onclick="tt('OT')">Old Testament · 46</button><button class="chip" id="nt" onclick="tt('NT')">New Testament · 27</button></div>
+<div id="bl"></div>
+</section>
+</main>
+<nav id="nv"></nav>
+<div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
+
+<script src="common.js"></script>
+<script>/* bible */
+const OT="Genesis|தொடக்க நூல்|50,Exodus|விடுதலைப் பயணம்|40,Leviticus|லேவியர்|27,Numbers|எண்ணிக்கை|36,Deuteronomy|இணைச் சட்டம்|34,Joshua|யோசுவா|24,Judges|நீதித் தலைவர்கள்|21,Ruth|ரூத்து|4,1 Samuel||31,2 Samuel||24,1 Kings||22,2 Kings||25,1 Chronicles||29,2 Chronicles||36,Ezra||10,Nehemiah||13,Tobit||14,Judith||16,Esther||10,1 Maccabees||16,2 Maccabees||15,Job||42,Psalms|சங்கீதம்|150,Proverbs|நீதிமொழிகள்|31,Ecclesiastes||12,Song of Songs||8,Wisdom||19,Sirach||51,Isaiah|எசாயா|66,Jeremiah|எரேமியா|52,Lamentations||5,Baruch||6,Ezekiel|எசேக்கியேல்|48,Daniel|தானியேல்|14,Hosea||14,Joel||4,Amos||9,Obadiah||1,Jonah|யோனா|4,Micah||7,Nahum||3,Habakkuk||3,Zephaniah||3,Haggai||2,Zechariah||14,Malachi||3";
+const NT="Matthew|மத்தேயு|28,Mark|மாற்கு|16,Luke|லூக்கா|24,John|யோவான்|21,Acts|திருத்தூதர் பணிகள்|28,Romans|உரோமையர்|16,1 Corinthians|1 கொரிந்தியர்|16,2 Corinthians|2 கொரிந்தியர்|13,Galatians|கலாத்தியர்|6,Ephesians|எபேசியர்|6,Philippians|பிலிப்பியர்|4,Colossians|கொலோசையர்|4,1 Thessalonians||5,2 Thessalonians||3,1 Timothy||6,2 Timothy||4,Titus||3,Philemon||1,Hebrews||13,James||5,1 Peter||5,2 Peter||3,1 John||5,2 John||1,3 John||1,Jude||1,Revelation||22";
+const P=s=>s.split(',').map(x=>x.split('|').length==3?x.split('|'):[x.split('|')[0],'',x.split('|')[2]||x.split('|')[1]]);
+const B={OT:P(OT),NT:P(NT)};let cur='OT';
+function tt(t){cur=t;$('ot').classList.toggle('on',t=='OT');$('nt').classList.toggle('on',t=='NT');books()}
+function books(){const q=$('bs').value.toLowerCase();$('bl').innerHTML=B[cur].filter(b=>(b[0]+b[1]).toLowerCase().includes(q)).map(b=>`<div class="bk" onclick='chap(${JSON.stringify(b)})'><span>${b[1]||b[0]}<br><small style="color:var(--mu)">${b[0]}</small></span><span>${b[2]} அ.</span></div>`).join('')}
+function chap(b){$('bl').innerHTML=`<button class="back" onclick="books()">← ${b[0]}</button><div class="ch">${[...Array(+b[2])].map((_,i)=>`<button onclick="alert('${b[0]} ${i+1}: Tamil text will be added soon')">${i+1}</button>`).join('')}</div>`}
+books();
+</script></body></html>
