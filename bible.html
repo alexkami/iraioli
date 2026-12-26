@@ -24,7 +24,7 @@ let G={},names=[],cur='OT';
 const isNT=k=>k.startsWith('புதிய ஏற்பாடு/');
 const NO=[['மத்தேயு'],['மாற்கு'],['லூக்கா'],['நற்செய்தி','யோவான்'],['திருத்தூதர்'],['உரோம'],['கொரிந்'],['கலாத்'],['எபேச'],['பிலிப்'],['கொலோ'],['தெசலோ'],['திமொ'],['தீத்'],['பிலமோ'],['எபிரே'],['யாக்'],['பேது'],['திருமுகம்','யோவான்'],['யூதா'],['திருவெளி']];
 const ord=k=>{let i=NO.findIndex(a=>a.every(s=>k.includes(s)));if(i<0)i=99;const n=k.includes('முதல்')?1:k.includes('இரண்டாம்')?2:k.includes('மூன்றாம்')?3:0;return i*10+n};
-function tt(t){cur=t;$('ot').classList.toggle('on',t=='OT');$('nt').classList.toggle('on',t=='NT');$('bs').value='';books();try{cascT();$('jumpdl').innerHTML=Object.keys(G).map(k=>{const b=k.split('/').pop();return `<option value="${b} 1:1">${b}</option>`}).join('')}catch(e){}}
+function tt(t){cur=t;$('ot').classList.toggle('on',t=='OT');$('nt').classList.toggle('on',t=='NT');$('bs').value='';books();try{$('jumpdl').innerHTML=Object.keys(G).map(k=>{const b=k.split('/').pop();return `<option value="${b} 1:1">${b}</option>`}).join('')}catch(e){}}
 function err(){$('bl').innerHTML='<div class="card">மன்னிக்கவும், விவிலிய உரையை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.<br><a href="'+WIKI+'" target="_blank" rel="noopener">திருவிவிலியம் (விக்கிமூலம்) →</a></div>'}
 async function load(){
  try{G=JSON.parse(sessionStorage.getItem('bg7')||'null')}catch(e){G=null}
@@ -38,7 +38,7 @@ async function load(){
   try{sessionStorage.setItem('bg7',JSON.stringify(G))}catch(e){}
  }
  if(!Object.keys(G).length)throw 0;
- books()}
+ cascT()}
 function books(){const s=$('bs').value.trim();names=Object.keys(G).filter(k=>(isNT(k)?'NT':'OT')==cur&&k.includes(s)&&!/முன்னுரை|பொதுத்|திருமுகங்கள்$/.test(k));{const seen={};names=names.filter(k=>{const b=k.split('/').pop().replace(/\s*\(.*?\)/g,'').trim();if(seen[b])return false;seen[b]=1;return true})}names.sort(cur=='NT'?(a,b)=>ord(a)-ord(b):(a,b)=>a.localeCompare(b,'ta'));
  const MISS=cur=='OT'?['தோபித்து','யூதித்து','மக்கபேயர் - முதல் நூல்','மக்கபேயர் - இரண்டாம் நூல்','சாலமோனின் ஞானம்','சீராக் ஞானம்','பாரூக்கு'].filter(m=>m.includes(s)&&!names.some(k=>k.includes(m.split(' ')[0]))):[];
  $('bl').innerHTML='<p><b>'+(names.length+MISS.length)+' நூல்கள்</b>'+(MISS.length?' · '+names.length+' நூல்கள் உரையுடன், '+MISS.length+' நூல்கள் உரை அனுமதி காத்திருக்கிறது':'')+'</p><div class="bookgrid">'+names.map((k,i)=>`<div class="bk" tabindex="0" onclick="book(${i})"><span>📖 ${k.split('/').pop()}</span><span>${G[k].length} ›</span></div>`).join('')+MISS.map(m=>`<div class="bk"><span>📖 ${m}</span><span>உரை விரைவில்</span></div>`).join('')+'</div>'+(MISS.length?'<div class="card">தோபித்து, யூதித்து, மக்கபேயர் 1–2, ஞானம், சீராக், பாரூக்கு — இந்த 7 நூல்களின் தமிழ் உரைக்கு உரிமையாளர் அனுமதி தேவை. போலி உரை போட மாட்டோம்; அனுமதி கிடைத்ததும் சேர்க்கப்படும்.</div>':'')}
@@ -57,7 +57,7 @@ async function rd(i,j){const k=names[i],r=G[k][j];$('bl').innerHTML='<div class=
   if(j<G[k].length-1)mk('அடுத்தது ›',()=>rd(i,j+1));
   $('bl').innerHTML='';$('bl').appendChild(box);$('bl').appendChild(nav);scrollTo(0,0);if(HL){const s=[...box.querySelectorAll('sup')].find(x=>x.textContent==HL);if(s){s.style.background='#ffe58a';s.scrollIntoView({block:'center'})}HL=0}let tx=0;box.ontouchstart=e=>tx=e.touches[0].clientX;box.ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(d<-60&&j<G[k].length-1)rd(i,j+1);if(d>60&&j>0)rd(i,j-1)}
  }catch(e){err()}}
-function cascT(){const ty=$('cselT').value;tt(ty);$('cselB').innerHTML=names.map((k,i)=>`<option value="${i}">${k.split('/').pop()}</option>`).join('');cascB()}
+function cascT(){const ty=$('cselT').value;cur=ty;$('ot').classList.toggle('on',ty=='OT');$('nt').classList.toggle('on',ty=='NT');books();$('cselB').innerHTML=names.map((k,i)=>`<option value="${i}">${k.split('/').pop()}</option>`).join('');cascB()}
 function cascB(){const i=+$('cselB').value||0,k=names[i];if(!k)return;$('cselC').innerHTML=G[k].map((r,j)=>`<option value="${j}">அதிகாரம் ${r[0].replace(/அதிகாரம்|திருப்பாடல்கள்/g,'').trim()}</option>`).join('')}
 function cascGo(){HL=+$('cselV').value||0;rd(+$('cselB').value,+$('cselC').value)}
 let HL=0;function jump(){const s=$('versejump').value.trim(),m=s.match(/(.+?)\s+(\d+)(?::(\d+))?$/);if(!m)return alert('உதாரணம்: மத்தேயு 10:17');const bk=m[1].trim(),ch=+m[2];HL=m[3]?+m[3]:0;const all=Object.keys(G);const k=all.find(x=>x.split('/').pop().includes(bk))||all.find(x=>x.includes(bk));if(!k)return alert('நூல் கிடைக்கவில்லை');cur=isNT(k)?'NT':'OT';tt(cur);const i=names.indexOf(k);const j=G[k].findIndex(r=>{const ns=(r[0].match(/\d+/g)||[]).map(Number);return ns.length>1?ch>=ns[0]&&ch<=ns[1]:ns[0]==ch});if(i<0||j<0)return alert('அதிகாரம் கிடைக்கவில்லை');rd(i,j)}
