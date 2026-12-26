@@ -4,7 +4,7 @@
 body{background:var(--bg);color:var(--tx);font-family:"Noto Sans Tamil","Segoe UI",system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:760px;margin:auto}
 header{padding:12px 16px;text-align:center}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
-.logo img{height:72px;width:auto;max-width:280px;object-fit:contain;border-radius:14px}
+.logo img{height:auto;max-height:84px;width:auto;max-width:min(92vw,320px);object-fit:contain}
 .slogan{margin:8px 0 0;background:var(--g);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
 .live{display:flex;align-items:center;gap:10px;margin:10px 16px;color:var(--tx);font-weight:700;background:var(--card);border:2px solid #e11d48;border-radius:20px;padding:10px 14px;box-shadow:var(--sh);cursor:pointer}
 .badge{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:14px 14px 14px 3px;padding:4px 10px;font-weight:800;font-size:13px;color:#e11d48;border:1px solid #ffd5de;animation:bl 1s infinite}
@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible,.th:focus-visible,[tabindex]:focus-visible{
 @media(min-width:900px){
  body{max-width:1180px;padding-bottom:110px}
  main{padding:0 32px}header{padding:20px 32px}
- .logo img{height:96px;max-width:380px}.slogan{font-size:17px;max-width:720px;margin-left:auto;margin-right:auto}
+ .logo img{height:auto;max-height:96px;width:auto;max-width:min(92vw,380px);object-fit:contain}.slogan{font-size:17px;max-width:720px;margin-left:auto;margin-right:auto}
  .live{margin:14px 32px;font-size:18px;padding:14px 20px}
  h2{font-size:27px}.tag{font-size:22px}
  .slide{flex-basis:50%;padding-right:14px}
@@ -75,7 +75,7 @@ a:focus-visible,button:focus-visible,.th:focus-visible,[tabindex]:focus-visible{
  html{font-size:22px}
  body{max-width:1720px;padding-bottom:150px}
  main{padding:0 72px}header{padding:36px 72px 20px}
- .logo img{height:130px;max-width:520px}.slogan{font-size:24px;padding:14px 24px;max-width:980px}
+ .logo img{height:auto;max-height:150px;width:auto;max-width:560px;object-fit:contain}.slogan{font-size:24px;padding:14px 24px;max-width:980px}
  .live{margin:18px 72px;font-size:26px;padding:20px 28px;border-radius:28px}
  h2{font-size:38px;margin:34px 0 16px}.tag{font-size:30px}
  .slide{flex-basis:33.333%;padding-right:20px}
