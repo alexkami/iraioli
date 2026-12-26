@@ -17,7 +17,7 @@ async function feed(kind){const key='f_'+kind;try{const c=sessionStorage.getItem
  return[]}
 let onV=null;
 function afterV(){if($('qv'))$('qv').innerHTML=V.map((v,i)=>`<button class="chip" onclick="play(${i})">▶ ${v[1]}</button>`).join('');onV&&onV()}
-const ready=(async()=>{const it=await feed('channel_id='+CH);if(it.length){const f=k=>it.find(x=>x[0].includes(k)),lab=['Gospel · 6:00 AM','Saint · 7:00 AM','Story · 8:00 AM'];const first=[f('நற்செய்தி'),f('புனிதர்'),f('கதை')].map((x,i)=>x?[x[0],lab[i],x[1]]:V[i]);const used=new Set(first.map(x=>x[2]));V=first.concat(it.filter(x=>!used.has(x[1])).slice(0,3).map(x=>[x[0],'Video',x[1]]))}V.forEach(v=>R[v[2]]=v[0]);afterV()})();
+const ready=(async()=>{const it=await feed('channel_id='+CH);if(it.length){const f=k=>it.find(x=>x[0].includes(k)),lab=['Gospel · 6:00 AM','Saint · 7:00 AM','Story · 8:00 AM'];const daily=[f('நற்செய்தி'),f('புனிதர்'),f('கதை')].map((x,i)=>x?[x[0],lab[i],x[1]]:V[i]);const xmas=it.filter(x=>/கிறிஸ்|christmas/i.test(x[0])).slice(0,3).map(x=>[x[0],'🎄 கிறிஸ்து பிறப்பு',x[1]]);const used=new Set([...xmas,...daily].map(x=>x[2]));const rest=it.filter(x=>!used.has(x[1])).map(x=>[x[0],'Video',x[1]]);V=[...xmas,...daily,...rest].slice(0,6)}V.forEach(v=>R[v[2]]=v[0]);afterV()})();
 function closePl(){const p=$('pl');p.classList.remove('on');p.querySelector('.box').innerHTML=''}
 $('pl').onclick=closePl;
 function play(i){const id=typeof i=='number'?V[i][2]:i,t=R[id]||'';if(id=='LIVE'){openLive();return}let s='';if(/^[\w-]{11}$/.test(id))s=id;else if(id.length>11)s='videoseries?list='+id;
