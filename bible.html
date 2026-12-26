@@ -27,15 +27,15 @@ const ord=k=>{let i=NO.findIndex(a=>a.every(s=>k.includes(s)));if(i<0)i=99;const
 function tt(t){cur=t;$('ot').classList.toggle('on',t=='OT');$('nt').classList.toggle('on',t=='NT');$('bs').value='';books()}
 function err(){$('bl').innerHTML='<div class="card">மன்னிக்கவும், விவிலிய உரையை ஏற்ற முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும்.<br><a href="'+WIKI+'" target="_blank" rel="noopener">திருவிவிலியம் (விக்கிமூலம்) →</a></div>'}
 async function load(){
- try{G=JSON.parse(sessionStorage.getItem('bg3')||'null')}catch(e){G=null}
+ try{G=JSON.parse(sessionStorage.getItem('bg4')||'null')}catch(e){G=null}
  if(!G||!Object.keys(G).length){
   G={};let c;
   do{const p={action:'query',list:'allpages',apprefix:PRE,aplimit:500};if(c)p.apcontinue=c;
    const d=await q(p);
-   d.query.allpages.forEach(x=>{const t=x.title,seg=t.slice(PRE.length).split('/');const ci=seg.findIndex(s=>/அதிகார|திருப்பாடல்கள் \d/.test(s));if(ci<2)return;let bk=seg[1];if(bk=='எஸ்தர் (கிரேக்கம்)')bk='எஸ்தர்';const k=seg[0]+'/'+bk;(G[k]=G[k]||[]).push([seg[ci],t])});
+   d.query.allpages.forEach(x=>{const t=x.title,seg=t.slice(PRE.length).split('/');const ci=seg.findIndex(s=>/அதிகார|திருப்பாடல்கள் \d/.test(s));if(ci<2)return;let bk=seg[1];if(bk.startsWith('எஸ்தர்'))bk='எஸ்தர்';const k=seg[0]+'/'+bk;(G[k]=G[k]||[]).push([seg[ci],t])});
    c=d.continue&&d.continue.apcontinue}while(c);
   for(const k in G)G[k].sort((a,b)=>(+(a[0].match(/\d+/)||[0])[0])-(+(b[0].match(/\d+/)||[0])[0]));
-  try{sessionStorage.setItem('bg3',JSON.stringify(G))}catch(e){}
+  try{sessionStorage.setItem('bg4',JSON.stringify(G))}catch(e){}
  }
  if(!Object.keys(G).length)throw 0;
  books()}
