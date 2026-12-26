@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const CH='UCcw61DgO4DIsT7SYKlA61DA';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let V=[["இன்றைய நற்செய்தி","Gospel · 6:00 AM","x0"],["இன்றைய புனிதர்","Saint · 7:00 AM","x1"],["வேதாகமக் கதை","Story · 8:00 AM","x2"]];
+let V=[["இன்றைய நற்செய்தி — மத்தேயு 10:17-22","Gospel · 6:00 AM","PLZbHjIquWOiQ"],["புனித ஸ்தேவான் — முதல் மறைசாட்சி","Saint · 7:00 AM","PLKJJ3Ywb7RMQ"],["கதை 64 — அஞ்சாதீர்கள் என்ற இயேசு","Story · 8:00 AM","PLZ1wtBju5K8E"]];
 const R={LIVE:'நேரலை — Iraioli TV',PLZbHjIquWOiQ:'அன்றாட நற்செய்தி',PLKJJ3Ywb7RMQ:'இன்றைய புனிதர்',PLZ1wtBju5K8E:'வேதாகமக் கதைகள்'};
 document.head.insertAdjacentHTML('beforeend','<style>.ytw{position:relative;aspect-ratio:16/9;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th.im:before,.th.im:after{display:none}.th span{z-index:2}</style>');
 const tile=(id,l,i)=>{const ok=/^[\w-]{11}$/.test(id);return `<div class="th g${i%4}${ok?' im':''}" onclick="play('${id}')">${ok?`<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" onerror="var p=this.parentNode;this.remove();p.classList.remove('im')">`:''}<span>▶ ${esc(l)}</span></div>`};
@@ -20,9 +20,9 @@ function afterV(){if($('qv'))$('qv').innerHTML=V.map((v,i)=>`<button class="chip
 const ready=(async()=>{const it=await feed('channel_id='+CH);if(it.length){const f=k=>it.find(x=>x[0].includes(k)),lab=['Gospel · 6:00 AM','Saint · 7:00 AM','Story · 8:00 AM'];const first=[f('நற்செய்தி'),f('புனிதர்'),f('கதை')].map((x,i)=>x?[x[0],lab[i],x[1]]:V[i]);const used=new Set(first.map(x=>x[2]));V=first.concat(it.filter(x=>!used.has(x[1])).slice(0,3).map(x=>[x[0],'Video',x[1]]))}V.forEach(v=>R[v[2]]=v[0]);afterV()})();
 function closePl(){const p=$('pl');p.classList.remove('on');p.querySelector('.box').innerHTML=''}
 $('pl').onclick=closePl;
-function play(i){const id=typeof i=='number'?V[i][2]:i,t=R[id]||'';let s='';if(id=='LIVE')s='live_stream?channel='+CH;else if(/^[\w-]{11}$/.test(id))s=id;else if(id.length>11)s='videoseries?list='+id;
+function play(i){const id=typeof i=='number'?V[i][2]:i,t=R[id]||'';if(id=='LIVE'){openLive();return}let s='';if(/^[\w-]{11}$/.test(id))s=id;else if(id.length>11)s='videoseries?list='+id;
 $('pl').querySelector('.box').innerHTML=(s?`<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/${s}${s.includes('?')?'&':'?'}autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:`<div class="th g0"><span>▶ ${esc(t)}</span></div>`)+`<div class="vb"><h3>${esc(t)}</h3>${s?'':'<p>வீடியோ விரைவில் சேர்க்கப்படும்.</p>'}<button class="w" onclick="closePl()" style="width:100%">மூடு</button></div>`;$('pl').classList.add('on')}
-function openLive(){play('LIVE')}
+function openLive(){window.open('https://www.youtube.com/@IraioliTV/live','_blank','noopener')}
 function lk(b){const u=b.querySelector('u'),on=b.classList.toggle('d');u.textContent=on?1:0}
 function sh(t){const u=location.href;if(navigator.share)navigator.share({title:'இறை ஒளி',url:u}).catch(()=>{});else alert('Share: WhatsApp · Facebook · Copy Link')}
 function fav(i){try{const f=JSON.parse(localStorage.getItem('f')||'[]'),id=V[i][2];if(!f.includes(id))f.push(id);localStorage.setItem('f',JSON.stringify(f));localStorage.setItem('t_'+id,V[i][0])}catch(e){}alert('My List இல் சேர்க்கப்பட்டது')}

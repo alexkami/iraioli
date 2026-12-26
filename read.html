@@ -3,17 +3,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="style.css"></head><body data-p="home">
 <header><div class="logo"><i>✝</i>இறை ஒளி</div><div class="slogan">உங்கள் ஒளி மனிதர் முன் ஒளிர்க!</div></header>
-<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை: இன்றைய திருப்பலி — பார்க்க தொடவும்</span></div>
+<div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இருந்தால் YouTube-இல் பார்க்க தொடவும்</span></div>
 <main>
 <section class="tab on" id="read">
 <button class="back" onclick="go('home')">← முகப்பு</button><h2>இன்றைய வாசகங்கள்</h2>
-<div class="card"><b>முதல் வாசகம்</b><p style="color:var(--mu)">Tamil text will be added soon.</p></div>
-<div class="card"><b>சங்கீதம்</b><p style="color:var(--mu)">Tamil text will be added soon.</p></div>
-<div class="card"><b>நற்செய்தி — லூக்கா 14:15-24</b><p style="color:var(--mu)">Tamil text will be added soon.</p><button class="w" onclick="play(0)">▶ Watch</button></div>
+<div id="rd"></div>
 </section>
 </main>
 <nav id="nv"></nav>
 <div id="pl" onclick="this.classList.remove('on')"><div class="box" onclick="event.stopPropagation()"><div class="th g0" id="pth"></div><div class="vb"><h3 id="ptt"></h3><p>வீடியோ செயலியினுள்ளேயே இயங்கும் (In-app playback).</p><button class="w" onclick="document.getElementById('pl').classList.remove('on')" style="width:100%">மூடு</button></div></div></div>
 
 <script src="common.js"></script>
+<script>
+/* Daily readings — update this object each day. References + short summary only. */
+const READINGS={
+ date:'26 டிசம்பர் 2026 · சனிக்கிழமை',
+ feast:'புனித ஸ்தேவான் — முதல் மறைசாட்சி',
+ items:[
+  ['முதல் வாசகம்','திருத்தூதர் பணிகள் 6:8-10, 7:54-59','ஸ்தேவான் அருளும் வல்லமையும் நிறைந்து மக்களிடையே அடையாளங்கள் செய்தார்; இறுதியில் இயேசுவைக் கண்டு, தன்னைக் கல்லால் எறிந்தவர்களுக்காக மன்னிப்பு வேண்டி உயிர் நீத்தார்.'],
+  ['பதிலுரைப் பாடல்','திருப்பாடல் 31','ஆண்டவரே, உம்மிடம் அடைக்கலம் புகுகிறேன்; என் ஆவியை உம் கையில் ஒப்படைக்கிறேன் என்ற நம்பிக்கையின் செபம்.'],
+  ['நற்செய்தி','மத்தேயு 10:17-22','இயேசு தம் சீடர்களை எச்சரிக்கிறார்: மனிதர்களிடம் கவனமாய் இருங்கள்; துன்பம் வரும்போது தூய ஆவியார் உங்கள் சார்பில் பேசுவார்; இறுதிவரை உறுதியாக நிற்பவர் மீட்புப் பெறுவார்.']
+ ]};
+$('rd').innerHTML=`<div class="card"><b>${READINGS.date}</b><p style="color:var(--mu)">${READINGS.feast}</p></div>`+READINGS.items.map((r,i)=>`<div class="card"><b>${r[0]} — ${r[1]}</b><p>${r[2]}</p>${i==2?`<button class="w" onclick="play('PLZbHjIquWOiQ')">▶ நற்செய்தி வீடியோ பார்க்க</button>`:''}</div>`).join('');
+</script>
 </body></html>
