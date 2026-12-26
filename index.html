@@ -10,7 +10,7 @@
 <div class="slider" id="hs"></div><div class="dots" id="hd"></div>
 <button class="big b1" onclick="go('read')"><em>📖</em><span>இன்றைய வாசகங்கள்<small>First Reading · Psalm · Gospel</small></span></button>
 <button class="big b2" onclick="go('quiz')"><em>🏆</em><span>மாதாந்திர வினாடி வினா<small>Monthly Quiz — watch, answer, win</small></span></button>
-<h2>🎬 வேதாகமக் கதைகள்</h2><div class="grid" id="stories"></div>
+<h2>🆕 புதிய பதிவுகள் · 🎄 கிறிஸ்துமஸ் பாடல்கள்</h2><div class="grid" id="recent"></div><h2>🎬 வேதாகமக் கதைகள்</h2><div class="grid" id="stories"></div>
 </section>
 </main>
 <nav id="nv"></nav>
@@ -24,5 +24,6 @@ const snum=(s,i)=>{const m=String(s[0]).match(/கதை\s*(\d+)/);return m?+m[1
 function drawS(){ST=ST.map((s,i)=>[s[0],s[1],s[2]||snum(s,i)]).sort((a,b)=>a[2]-b[2]);$('stories').innerHTML=ST.map((s,i)=>`<div class="mini">${tile(s[1],'கதை '+s[2],i)}<div class="t"><b>${esc(s[0])}</b></div></div>`).join('')}
 function render(){const g=V[0];$('tag').textContent=/^[\w-]{11}$/.test(g[2])?g[0]:'இன்றைய நற்செய்தி';const H=V.slice(0,6);$('hs').innerHTML=H.map((_,i)=>`<div class="slide">${vcard(i)}</div>`).join('');$('hd').innerHTML=H.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}
 render();drawS();auto($('hs'),$('hd'),2000);onV=render;
+feed('channel_id='+CH).then(a=>{if(a.length){const song=x=>/பாடல்|carol|song/i.test(x[0]),xm=x=>/கிறிஸ்|christmas/i.test(x[0]);const rec=[...a].sort((x,y)=>(xm(y)&&song(y))-(xm(x)&&song(x))||xm(y)-xm(x)).filter(x=>!x[0].includes('கதை')).slice(0,8);rec.forEach(x=>R[x[1]]=x[0]);$('recent').innerHTML=rec.map((x,i)=>`<div class="mini">${tile(x[1],xm(x)&&song(x)?'🎄 பாடல்':'🆕 புதியது',i)}<div class="t"><b>${esc(x[0])}</b></div><button class="sh" onclick="shVideo('${x[1]}')">பகிர் · Share</button></div>`).join('')}});
 feed('playlist_id=PLZ1wtBju5K8E').then(a=>{if(a.length){ST=a.map(x=>[x[0],x[1]]);ST.forEach(s=>R[s[1]]=s[0]);drawS()}});
 </script></body></html>
