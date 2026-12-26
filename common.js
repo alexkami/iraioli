@@ -75,3 +75,26 @@ const N=[['home','🏠','முகப்பு'],['lives','📡','நேரல�
 $('nv').innerHTML=N.map(n=>`<button id="n_${n[0]}" onclick="go('${n[0]}')"><b>${n[1]}</b>${n[2]}</button>`).join('');
 function go(t){location.href=(t=='home'?'index':t)+'.html'}
 (()=>{const p=document.body.dataset.p;N.forEach(n=>{const b=$('n_'+n[0]);b&&b.classList.toggle('on',n[0]==p)})})();
+
+// TV remote / arrow-key navigation
+function tvFocusables(){document.querySelectorAll('.th,.bk,.newscard,.live').forEach(e=>{if(!e.hasAttribute('tabindex'))e.tabIndex=0});return [...document.querySelectorAll('a[href],button,input,select,textarea,[tabindex="0"]')].filter(e=>!e.disabled&&e.offsetParent!==null)}
+document.addEventListener('keydown',e=>{
+ if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Enter'].includes(e.key))return;
+ const tag=(document.activeElement||{}).tagName;
+ if(['INPUT','TEXTAREA','SELECT'].includes(tag)&&e.key!='Enter')return;
+ if(e.key=='Enter'){const a=document.activeElement;if(a&&(a.classList.contains('th')||a.classList.contains('bk')||a.classList.contains('newscard')||a.classList.contains('live'))){e.preventDefault();a.click()}return}
+ e.preventDefault();
+ const els=tvFocusables();if(!els.length)return;
+ const cur=document.activeElement;
+ if(!els.includes(cur)){els[0].focus();return}
+ const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ let best=null,bs=1e18;
+ els.forEach(el=>{if(el===cur)return;const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,dx=x-cx,dy=y-cy;
+  let ok=false,primary=0,secondary=0;
+  if(e.key=='ArrowRight'){ok=dx>10;primary=dx;secondary=Math.abs(dy)}
+  if(e.key=='ArrowLeft'){ok=dx<-10;primary=-dx;secondary=Math.abs(dy)}
+  if(e.key=='ArrowDown'){ok=dy>10;primary=dy;secondary=Math.abs(dx)}
+  if(e.key=='ArrowUp'){ok=dy<-10;primary=-dy;secondary=Math.abs(dx)}
+  if(!ok)return;const score=primary+secondary*2.5;if(score<bs){bs=score;best=el}});
+ if(best){best.focus();best.scrollIntoView({block:'nearest',behavior:'smooth'})}
+});

@@ -74,9 +74,9 @@ a:focus-visible,button:focus-visible,.th:focus-visible,[tabindex]:focus-visible{
 @media(min-width:1600px){
  html{font-size:22px}
  body{max-width:1720px;padding-bottom:150px}
- main{padding:0 56px}header{padding:28px 56px}
+ main{padding:0 72px}header{padding:36px 72px 20px}
  .logo img{height:130px;max-width:520px}.slogan{font-size:24px;padding:14px 24px;max-width:980px}
- .live{margin:18px 56px;font-size:26px;padding:20px 28px;border-radius:28px}
+ .live{margin:18px 72px;font-size:26px;padding:20px 28px;border-radius:28px}
  h2{font-size:38px;margin:34px 0 16px}.tag{font-size:30px}
  .slide{flex-basis:33.333%;padding-right:20px}
  .grid{grid-template-columns:repeat(4,1fr);gap:22px}.grid.l{grid-template-columns:repeat(4,1fr)}
