@@ -97,3 +97,4 @@ a:focus-visible,button:focus-visible,.th:focus-visible,[tabindex]:focus-visible{
 @media(min-width:900px){body{max-width:1440px}main{max-width:1360px}.live{max-width:1360px}.grid{grid-template-columns:repeat(4,1fr)}.slide{flex-basis:25%}.slide img,.grid img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}}
 #livesgrid,.livesgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 @media(max-width:640px){#livesgrid,.livesgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px}.mini img{width:100%;aspect-ratio:16/9;object-fit:cover}}
