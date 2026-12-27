@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><title>நேரலை — இறை ஒளி</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css?v=20261227b"></head><body data-p="lives">
+<link rel="stylesheet" href="style.css?v=20261227d"></head><body data-p="lives">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
 <main>
@@ -16,14 +16,14 @@
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
 
-<script src="common.js?v=20261227a"></script>
+<script src="common.js?v=20261227d"></script>
 <script>
 let L=[{t:R.LIVE,d:'YouTube நேரலை (இருந்தால்)',k:'live',id:'LIVE'}],f='all';
 const F=[['all','All lives'],['ls','Live & Scheduled'],['prev','Previous']];
 $('lf').innerHTML=F.map(x=>`<button class="chip ${x[0]=='all'?'on':''}" onclick="lfil('${x[0]}',this)">${x[1]}</button>`).join('');
 function lfil(x,b){f=x;[...$('lf').children].forEach(c=>c.classList.toggle('on',c==b));lr()}
-function lr(){const a=L.filter(l=>f=='all'||(f=='prev'?l.k=='prev':l.k!='prev'));$('ls').innerHTML=a.map((l,j)=>`<div class="mini">${tile(l.id,l.k=='live'?'📡 நேரலை':'▶',j)}<div class="t"><b>${esc(l.t)}</b><br>${l.d}</div></div>`).join('')}
-lr();auto($('ls'),$('ld'),3000);
+function lr(){const a=L.filter(l=>f=='all'||(f=='prev'?l.k=='prev':l.k!='prev'));$('ls').innerHTML=a.length?a.map((l,j)=>`<div class="mini">${tile(l.id,l.k=='live'?'📡 நேரலை':'▶',j)}<div class="t"><b>${esc(l.t)}</b><br>${l.d}</div></div>`).join(''):'<div class="card">இப்போதைக்கு இங்கே ஒன்றும் இல்லை</div>'}
+lr();
 function watchLive(){$('watchbox').innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel='+CH+'&autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p>நேரலை இருந்தால் இங்கேயே play ஆகும். Live இல்லைன்னா கீழே உள்ள முந்தைய நேரலைகளை பாருங்கள்.</p>'}
 if(location.hash=='#watch')watchLive();
 let liveStream=null;
