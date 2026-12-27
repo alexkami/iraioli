@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ta"><head><meta charset="utf-8"><title>நேரலை — இறை ஒளி</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="stylesheet" href="style.css?v=20261226p"></head><body data-p="lives">
+<link rel="stylesheet" href="style.css?v=20261227b"></head><body data-p="lives">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
 <main>
@@ -10,19 +10,19 @@
 <div class="card" id="watch"><b>🔴 நேரலை — இங்கேயே பாருங்கள்</b><p>Website-ல வந்தவங்க live-ஐ இந்த page-லயே பார்க்கலாம், வெளியே போக வேண்டாம்.</p><div id="watchbox"><div class="th g0" onclick="watchLive()"><span>▶ 🔴 நேரலை preview — பார்க்க தொடவும்</span></div></div><div class="row" style="margin-top:10px"><a class="sh" style="flex:1;text-align:center;text-decoration:none;padding:10px" href="https://www.youtube.com/@IraioliTV" target="_blank" rel="noopener">▶ YouTube-ல் Follow</a><a class="sh" style="flex:1;text-align:center;text-decoration:none;padding:10px" href="https://www.facebook.com/profile.php?id=114088096902200" target="_blank" rel="noopener">f Facebook-ல் Follow</a></div></div>
 <div class="card"><b>🔴 Go Live — நீங்களே நேரலை செய்ய</b><p>Approve ஆன Parish Representative / Editorial / Admin மட்டும்.<br>1️⃣ முதலில் phone camera preview + test.<br>2️⃣ அப்புறம் உண்மையான நேரலை.<br>✝️ <b>இறை ஒளி live:</b> ஒரே நேரம் 3 இடம் — நம்ம சொந்த domain + YouTube Iraioli TV + Facebook இறை ஒளி Page.<br>💍 <b>Customer wedding/private event:</b> நம்ம சொந்த domain மட்டும் (cinema song copyright காரணம்).<br>📊 பார்ப்பவர்கள் எண்ணிக்கை (viewer count) இங்கேயே தெரியும்.</p><button class="w" style="width:100%;background:#e11d48" onclick="goLive()">🔴 Go Live — Preview / Test</button><div id="livebox"></div></div>
 <div class="chips" id="lf"></div>
-<div class="slider" id="ls"></div><div class="dots" id="ld"></div>
+<div class="livesgrid" id="ls"></div>
 </section>
 </main>
 <nav id="nv"></nav>
 <div id="pl"><div class="box" onclick="event.stopPropagation()"></div></div>
 
-<script src="common.js?v=20261226p"></script>
+<script src="common.js?v=20261227a"></script>
 <script>
 let L=[{t:R.LIVE,d:'YouTube நேரலை (இருந்தால்)',k:'live',id:'LIVE'}],f='all';
 const F=[['all','All lives'],['ls','Live & Scheduled'],['prev','Previous']];
 $('lf').innerHTML=F.map(x=>`<button class="chip ${x[0]=='all'?'on':''}" onclick="lfil('${x[0]}',this)">${x[1]}</button>`).join('');
 function lfil(x,b){f=x;[...$('lf').children].forEach(c=>c.classList.toggle('on',c==b));lr()}
-function lr(){const a=L.filter(l=>f=='all'||(f=='prev'?l.k=='prev':l.k!='prev'));let h='';for(let p=0;p<a.length;p+=4)h+=`<div class="slide"><div class="grid l">${a.slice(p,p+4).map((l,j)=>`<div class="mini">${tile(l.id,l.k=='live'?'📡 நேரலை':'▶',p+j)}<div class="t"><b>${esc(l.t)}</b><br>${l.d}<div class="row" style="margin-top:6px"><button class="lk" style="padding:4px 10px" onclick="lk(this)">♥ <u>0</u></button><button class="sh" style="padding:4px 10px" onclick="sh('live')">↗</button></div></div></div>`).join('')}</div></div>`;$('ls').innerHTML=h;$('ld').innerHTML=[...Array(Math.ceil(a.length/4))].map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');$('ls').scrollLeft=0}
+function lr(){const a=L.filter(l=>f=='all'||(f=='prev'?l.k=='prev':l.k!='prev'));$('ls').innerHTML=a.map((l,j)=>`<div class="mini">${tile(l.id,l.k=='live'?'📡 நேரலை':'▶',j)}<div class="t"><b>${esc(l.t)}</b><br>${l.d}</div></div>`).join('')}
 lr();auto($('ls'),$('ld'),3000);
 function watchLive(){$('watchbox').innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel='+CH+'&autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p>நேரலை இருந்தால் இங்கேயே play ஆகும். Live இல்லைன்னா கீழே உள்ள முந்தைய நேரலைகளை பாருங்கள்.</p>'}
 if(location.hash=='#watch')watchLive();
