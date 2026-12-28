@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <title>இறை ஒளி — Irai Oli · முகப்பு</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="இறை ஒளி — Irai Oli">
+<meta property="og:locale" content="ta_LK">
+<meta property="og:title" content="இறை ஒளி — Irai Oli">
+<meta property="og:description" content="இறை ஒளி — தமிழ் கத்தோலிக்க ஊடகம். அன்றாட நற்செய்தி, இன்றைய புனிதர், வேதாகமக் கதைகள், செய்திகள், நேரலை.">
+<meta property="og:url" content="https://alexkami.github.io/iraioli/">
+<meta property="og:image" content="https://alexkami.github.io/iraioli/logo.png">
+<meta property="og:image:alt" content="இறை ஒளி — Irai Oli logo">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="இறை ஒளி — Irai Oli">
+<meta name="twitter:description" content="இறை ஒளி — தமிழ் கத்தோலிக்க ஊடகம். அன்றாட நற்செய்தி, இன்றைய புனிதர், வேதாகமக் கதைகள், செய்திகள், நேரலை.">
+<meta name="twitter:image" content="https://alexkami.github.io/iraioli/logo.png">
 <link rel="icon" href="logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4c1d95">
@@ -280,6 +292,7 @@ nav a.on{background:var(--grad);color:#fff;box-shadow:var(--shadow-sm)}
 @media(min-width:860px){.ideas{grid-template-columns:repeat(4,1fr)}}
 .idea{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow-sm)}
 .idea h3{margin:0 0 6px;font-size:15px}.idea p{margin:0 0 10px;font-size:12.5px;color:var(--mut);line-height:1.55}
+.nshare{display:inline-block;margin-top:6px;background:var(--grad);color:#fff;font-weight:800;font-size:11px;padding:5px 10px;border:0;border-radius:999px;cursor:pointer}
 .idea .mini{display:inline-block;background:var(--grad);color:#fff;font-weight:800;font-size:12px;padding:6px 11px;border-radius:999px}
 .idea input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;font:inherit;font-size:13px;background:var(--bg);color:var(--ink)}
 /* reveal on scroll */
@@ -536,12 +549,12 @@ function drawNews(cat){
       ${a[0].img?`<img src="${esc(a[0].img)}" alt="" loading="lazy" onerror="this.remove()">`:``}
       <span class="shade"></span>
       <span class="txt"><span class="cat">${esc(CAT_TA[a[0].cat]||'')}</span>
-      <h3>${esc(a[0].title)}</h3><small>${esc(a[0].date)}</small></span></a>
+      <h3>${esc(a[0].title)}</h3><small>${esc(a[0].date)}</small><br><button class="nshare" onclick="event.preventDefault();event.stopPropagation();shareNewsHome(${a[0].idx})">↗ பகிர்</button></span></a>
     <div class="nlist">${a.slice(1,5).map(n=>`
       <a class="nitem" href="news.html?n=${n.idx}">
         ${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:``}
         <span><h3>${esc(n.title)}</h3>
-        <small>${esc(CAT_TA[n.cat]||'')} · ${esc(n.date)}</small></span></a>`).join('')}
+        <small>${esc(CAT_TA[n.cat]||'')} · ${esc(n.date)}</small><br><button class="nshare" onclick="event.preventDefault();event.stopPropagation();shareNewsHome(${n.idx})">↗ பகிர்</button></span></a>`).join('')}
     </div>`
   :`<div class="empty">இந்தப் பிரிவில் இன்னும் செய்திகள் இல்லை.<br>பங்குச் செய்திகள் விரைவில் இங்கே வரும். ⛪</div>`;
 }
@@ -616,9 +629,16 @@ function closePlayer(){$('pl').classList.remove('on');
 $('pl').onclick=closePlayer;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closePlayer()});
 function like(b){b.classList.toggle('on')}
-function shareVideo(id){const u='https://youtu.be/'+id;
-  if(navigator.share)navigator.share({title:titles[id]||'இறை ஒளி',url:u}).catch(()=>{});
-  else if(navigator.clipboard)navigator.clipboard.writeText(u)
+function shareVideo(id){const u='https://youtu.be/'+id,t=titles[id]||'இறை ஒளி';
+  /* particular video: share the YouTube link, so preview shows that video's thumbnail, not the site logo */
+  if(navigator.share)navigator.share({title:t,text:t+' — இறை ஒளி',url:u}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(t+' '+u)
+    .then(()=>alert('Link copy ஆனது: '+u));}
+function shareNewsHome(idx){const n=NEWS.find(x=>x.idx===idx);if(!n)return;
+  /* particular news post: own title + deep link to that story (news.html?n=idx) */
+  const u=new URL('news.html?n='+idx,location.href).href;
+  if(navigator.share)navigator.share({title:n.title,text:n.title+' — இறை ஒளி',url:u}).catch(()=>{});
+  else if(navigator.clipboard)navigator.clipboard.writeText(n.title+' '+u)
     .then(()=>alert('Link copy ஆனது: '+u));}
 
 /* bottom nav — 8 items incl. dioceses, scrollable so nothing clips */
