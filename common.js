@@ -116,3 +116,5 @@ document.addEventListener('keydown',e=>{
 });
 
 function renderParishVideos(){const el=document.getElementById('parishvideos');if(!el)return;if(!parishQuery){el.innerHTML='<div class="card">பங்கு பெயரை தேர்ந்தெடுங்கள் / தேடுங்கள் — அந்த பங்கின் செய்தி + வீடியோ மட்டும் வரும்.</div>';return}const v=(typeof V!=='undefined'?V:[]).filter(x=>x.join(' ').toLowerCase().includes(parishQuery));el.innerHTML=v.length?v.map((x,i)=>`<div class="mini">${tile(x[2],x[1],i)}<div class="t"><b>${esc(x[0])}</b></div></div>`).join(''):'<div class="card">இந்த பங்குக்கு வீடியோ இன்னும் இல்லை.</div>'}
+
+;(()=>{const add=()=>{const nv=document.getElementById('nv');if(!nv||document.getElementById('n_dioceses'))return;const b=document.createElement('button');b.id='n_dioceses';b.innerHTML='<b>⛪</b>மறைமாவட்டங்கள்';b.onclick=()=>location.href='dioceses.html';if(document.body.dataset.p=='dioceses')b.classList.add('on');nv.appendChild(b)};if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,300)})();
