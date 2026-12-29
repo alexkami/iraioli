@@ -68,14 +68,14 @@ function wrap(b){return `<div class="card"><h2>⛪ ${esc(x[0].placeTa)} பங�
 <div class="ftabs"><button class="ftab ${curTab=='churches'?'on':''}" onclick="setTab('churches')">⛪ தேவாலயங்கள் / துணைப் பங்குகள்</button><button class="ftab ${curTab=='news'?'on':''}" onclick="setTab('news')">📰 செய்திகள்</button><button class="ftab ${curTab=='videos'?'on':''}" onclick="setTab('videos')">🎬 வீடியோக்கள்</button></div>${b}
 <div class="row"><button class="sh" onclick="sh('dioceses')">பகிர் · Share</button></div></div>`}}
 async function openChurch(id){const p=PARISHES.find(x=>x.id==id);if(!p)return;curChurch=id;curD=p.diocese;curP=p.placeEn;
-const keys=[...new Set([p.churchEn,p.placeEn,p.placeTa,...(p.searchKeys||[])])].filter(k=>k&&k.length>2&&!/Jaffna|Mannar|Trincomalee|Batticaloa|மறைமாவட்டம்/.test(k));
-let news=[];try{news=getNews().filter(n=>(!n.status||n.status=='published')&&keys.some(k=>JSON.stringify(n).toLowerCase().includes(k.toLowerCase())))}catch(e){}
+const norm=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF ]/g,'').replace(/\s+/g,' ').trim();const churchFull=norm((p.churchEn||'')+' '+p.placeEn);const keys=[churchFull,norm(p.churchEn)].filter(k=>k.length>2);
+let news=[];try{news=getNews().filter(n=>(!n.status||n.status=='published')&&(n.cat=='church'||(n.cats||[]).includes('church'))&&(n.churchId==p.id||keys.some(k=>norm((n.churchEn||'')+' '+(n.place||'')).includes(k)||(n.churchKeys||[]).some(ck=>norm(ck)==churchFull||norm(ck)==norm(p.churchEn)))))}catch(e){}
 $('detail').innerHTML=`<div class="card"><button class="sh" onclick="renderDetail()">‹ ${esc(p.placeTa)} பங்குக்குத் திரும்பு</button><h2>⛪ ${esc(p.churchEn||p.placeEn)}</h2><p>${esc(p.placeTa)} · ${esc(p.placeEn)} · ${esc(p.dioceseTa||p.diocese)}${locLine(p)}</p>
 <h3>📜 வரலாறு · History</h3>${p.history||p.historyTa?`<p>${esc(p.historyTa||p.history)}</p><small>மூலம்: ${esc(p.historySource||p.source||'')}</small>`:`<p>இந்தத் தேவாலயத்தின் உறுதியான வரலாறு இன்னும் சேர்க்கப்படவில்லை.</p>`}
 <h3>📰 இந்தத் தேவாலயச் செய்திகள்</h3>${news.length?news.map(n=>`<div class="card newscard" onclick="openNews(${getNews().indexOf(n)})"><b>${esc(n.title)}</b><p>${esc((n.text||'').slice(0,140))}…</p></div>`).join(''):`<div class="card">இன்னும் செய்திகள் இல்லை.</div>`}
 <h3>🎬 இந்தத் தேவாலய வீடியோக்கள்</h3><div id="chvid" class="card">வீடியோ தேடுகிறது…</div></div>`;
 $('detail').scrollIntoView({behavior:'smooth'});
-let v=[];try{v=(await feed('channel_id='+CH)).filter(t=>keys.some(k=>t[0].toLowerCase().includes(k.toLowerCase())))}catch(e){}
+let v=[];try{v=(await feed('channel_id='+CH)).filter(t=>p.churchEn&&t[0].toLowerCase().includes(p.churchEn.replace(/ Church| Chapel| Shrine/gi,'').toLowerCase()))}catch(e){}
 const el=$('chvid');if(el)el.outerHTML=v.length?`<div class="grid">${v.map(t=>`<div class="mini">${tile(t[1],t[0],0)}<div class="t">${esc(t[0])}</div></div>`).join('')}</div>`:`<div class="card">இன்னும் வீடியோக்கள் இல்லை.</div>`}
 
 init();const u=new URLSearchParams(location.search);if(u.get('d')){pickDiocese(u.get('d'));if(u.get('p'))pickParish(u.get('p'))}
