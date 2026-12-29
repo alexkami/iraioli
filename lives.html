@@ -2,12 +2,23 @@
 <html lang="ta"><head><meta charset="utf-8"><title>நேரலை — இறை ஒளி</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta property="og:title" content="நேரலை — இறை ஒளி"><meta property="og:description" content="இறை ஒளி நேரலை மற்றும் முந்தைய நேரலை ஒளிபரப்புகள்"><meta property="og:url" content="https://alexkami.github.io/iraioli/lives.html"><meta property="og:image" content="https://alexkami.github.io/iraioli/logo.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="நேரலை — இறை ஒளி"><meta name="twitter:image" content="https://alexkami.github.io/iraioli/logo.png">
-<link rel="stylesheet" href="style.css?v=20261228f"></head><body data-p="lives">
+<link rel="stylesheet" href="style.css?v=20261228f"><style>
+@keyframes liveblink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.94)}}
+.livebadge{position:absolute;top:10px;left:10px;z-index:3;background:#e11d48;color:#fff;font-weight:900;letter-spacing:1px;padding:5px 12px;border-radius:8px;font-size:14px;animation:liveblink 1s infinite;box-shadow:0 2px 10px rgba(225,29,72,.6)}
+.livebadge i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:6px;animation:liveblink 1s infinite}
+.nowgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+@media(max-width:640px){.nowgrid{grid-template-columns:1fr}}
+.nowcard{position:relative;border:3px solid #e11d48;border-radius:18px;overflow:hidden;background:var(--card,#fff);box-shadow:0 6px 24px rgba(225,29,72,.25)}
+.nowcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}
+.nowcard .t{padding:12px}
+.nowcard iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+</style></head><body data-p="lives">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span id="lt">நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
 <main>
 <section class="tab on" id="lives">
 <h2>📡 நேரலை Live Collection</h2>
+<div id="nowlive"><div class="card">🔴 இப்போது நேரலை இருக்கிறதா என்று பார்க்கிறோம்…</div></div>
 <div class="card" id="watch"><b>🔴 நேரலை — இங்கேயே பாருங்கள்</b><p>Website-ல வந்தவங்க live-ஐ இந்த page-லயே பார்க்கலாம், வெளியே போக வேண்டாம்.</p><div id="watchbox"><div class="th g0" onclick="watchLive()"><span>▶ 🔴 நேரலை preview — பார்க்க தொடவும்</span></div></div><div class="row" style="margin-top:10px"><a class="sh" style="flex:1;text-align:center;text-decoration:none;padding:10px" href="https://www.youtube.com/@IraioliTV" target="_blank" rel="noopener">▶ YouTube-ல் Follow</a><a class="sh" style="flex:1;text-align:center;text-decoration:none;padding:10px" href="https://www.facebook.com/profile.php?id=114088096902200" target="_blank" rel="noopener">f Facebook-ல் Follow</a></div></div>
 <div class="card"><b>🔴 Go Live — நீங்களே நேரலை செய்ய</b><p>Approve ஆன Parish Representative / Editorial / Admin மட்டும்.<br>1️⃣ முதலில் phone camera preview + test.<br>2️⃣ அப்புறம் உண்மையான நேரலை.<br>✝️ <b>இறை ஒளி live:</b> ஒரே நேரம் 3 இடம் — நம்ம சொந்த domain + YouTube Iraioli TV + Facebook இறை ஒளி Page.<br>💍 <b>Customer wedding/private event:</b> நம்ம சொந்த domain மட்டும் (cinema song copyright காரணம்).<br>📊 பார்ப்பவர்கள் எண்ணிக்கை (viewer count) இங்கேயே தெரியும்.</p><button class="w" style="width:100%;background:#e11d48" onclick="goLive()">🔴 Go Live — Preview / Test</button><div id="livebox"></div></div>
 <div class="chips" id="lf"></div>
@@ -53,9 +64,46 @@ liveFeed().then(it=>{
  const prev=it.filter(x=>x[1]&&!seen.has(x[1])&&seen.add(x[1]))
    .sort((a,b)=>String(b[2]||'').localeCompare(String(a[2]||'')))
    .map(x=>({t:x[0],d:'🔴 முந்தைய நேரலை · '+String(x[2]||'').slice(0,10),k:'prev',id:x[1]}));
- prev.forEach(x=>R[x.id]=x.t);
+ prev.forEach(x=>R[x.id]=x.t);checkNow(it);setInterval(()=>liveFeed().then(checkNow).catch(()=>{}),60000);
  L=L.concat(prev);lr();
 }).catch(()=>{});
+/* MULTIPLE CONCURRENT LIVES (Alex): if 2-3 churches live at same time,
+   ALL show FIRST at top of this page, each with blinking LIVE badge.
+   Detection without API key: take newest items from Live streams playlist,
+   check each video page (via CORS proxy) for "isLive":true. Upcoming
+   ("isUpcoming":true) shown as scheduled. Recheck every 60s. */
+let NOW=[],UP=[];
+async function liveState(id){
+ const u='https://www.youtube.com/watch?v='+id;
+ const ways=['https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+             'https://corsproxy.io/?'+encodeURIComponent(u)];
+ for(const w of ways){try{const h=await(await fetch(w)).text();
+   if(/"isLive"\s*:\s*true|"isLiveNow"\s*:\s*true/.test(h))return 'live';
+   if(/"isUpcoming"\s*:\s*true/.test(h))return 'upcoming';
+   if(h.length>5000)return 'ended';}catch(e){}}
+ return 'unknown';}
+function nowRender(){
+ const box=$('nowlive');
+ if(!NOW.length&&!UP.length){box.innerHTML='<div class="card">⚪ இப்போது நேரலை இல்லை · No live now — முந்தைய நேரலைகள் கீழே</div>';return}
+ box.innerHTML=`<h3 style="color:#e11d48">🔴 இப்போது நேரலை · ${NOW.length} LIVE${NOW.length>1?'S':''} GOING</h3>
+ <div class="nowgrid">${NOW.map(x=>`<div class="nowcard" id="now-${x.id}"><span class="livebadge"><i></i>LIVE</span><img src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt="" onclick="playNow('${x.id}')"><div class="t"><b>${esc(x.t)}</b><br>🔴 நேரலை நடக்கிறது · பார்க்க தொடவும்</div></div>`).join('')}
+ ${UP.map(x=>`<div class="nowcard" style="border-color:#f59e0b"><span class="livebadge" style="background:#f59e0b;animation:none">🗓️ விரைவில்</span><img src="https://i.ytimg.com/vi/${x.id}/hqdefault.jpg" alt=""><div class="t"><b>${esc(x.t)}</b><br>🗓️ Scheduled live</div></div>`).join('')}</div>`;}
+function playNow(id){const c=$('now-'+id);if(c)c.querySelector('img').outerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>'}
+async function checkNow(items){
+ const cand=items.slice(0,8);
+ const states=await Promise.all(cand.map(async x=>{let st=await liveState(x[1]);
+   if(st=='unknown'||st=='ended'){const age=(Date.now()-Date.parse(String(x[2]||'').replace(' ','T')+'Z'))/36e5;
+     /* fallback: live-playlist item started <4h ago = still going (church lives);
+        future pubDate = scheduled. Page check above wins when it answers. */
+     if(age<0)st='upcoming';else if(age<4&&st=='unknown')st='live';}
+   return{x,st}}));
+ NOW=states.filter(o=>o.st=='live').map(o=>({t:o.x[0],id:o.x[1]}));
+ UP=states.filter(o=>o.st=='upcoming').map(o=>({t:o.x[0],id:o.x[1]}));
+ /* if checking failed for all (proxy down), do not claim lives: honest empty */
+ nowRender();
+ /* remove now-live from previous list */
+ const ids=new Set(NOW.map(x=>x.id));L=L.filter(l=>!(l.k=='prev'&&ids.has(l.id)));lr();
+}
 function watchLive(){$('watchbox').innerHTML='<div class="ytw"><iframe src="https://www.youtube-nocookie.com/embed/live_stream?channel='+CH+'&autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><p>நேரலை இருந்தால் இங்கேயே play ஆகும். Live இல்லைன்னா கீழே உள்ள முந்தைய நேரலைகளை பாருங்கள்.</p>'}
 if(location.hash=='#watch')watchLive();
 let liveStream=null;
