@@ -19,6 +19,7 @@ select,input{width:100%;padding:13px;border:2px solid #ffd5de;border-radius:16px
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.dcard{cursor:pointer;text-align:left}.dcard b{font-size:18px}.num{font-size:30px;font-weight:800;color:var(--rose)}
 .ftabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ftab{background:var(--card);color:var(--tx);box-shadow:var(--sh);padding:9px 16px;border-radius:999px}.ftab.on{background:var(--g);color:#fff}
 .warn{background:#fff7e6;border:2px solid #ffd27a;border-radius:16px;padding:10px;margin:8px 0;color:#111}
+.histcard{cursor:pointer}.histcard img{width:100%;max-height:260px;object-fit:cover;border-radius:18px;display:block}.histph{height:150px;border-radius:18px;background:linear-gradient(135deg,#4c1d95,#be185d,#d97706);display:flex;align-items:center;justify-content:center;font-size:52px}.histfull{display:none;white-space:pre-wrap;line-height:1.75}.histcard.open .histfull{display:block}.histcard.open .histex{display:none}
 </style></head><body data-p="dioceses">
 <header><div class="logo"><img src="logo.png" alt="இறை ஒளி"></div></header>
 <div class="live" onclick="openLive()"><span class="badge"><s></s><span>LIVE <b>STREAM</b></span></span><span>நேரலை இந்த website-இலேயே பார்க்க தொடவும்</span></div>
@@ -30,8 +31,8 @@ select,input{width:100%;padding:13px;border:2px solid #ffd5de;border-radius:16px
 <label>பங்கு · Parish<select id="psel" onchange="pickParish(this.value)"><option value="">முதலில் மறைமாவட்டம் தேர்ந்தெடுங்கள்</option></select></label>
 <input id="q" placeholder="🔍 பங்கு / இடம் தேடுங்கள் · Search parish / place" oninput="renderParishes()">
 </div>
-<div class="card"><b>📜 உங்கள் தேவாலய வரலாறு தெரியுமா?</b><p>வரலாறு + புகைப்படங்கள் அனுப்புங்கள். Admin சரிபார்த்த பின் அந்தத் தேவாலயப் பக்கத்தில் வெளியிடப்படும்.</p><a href="church-history.html" style="display:inline-block;background:var(--g);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">⛪ வரலாறு அனுப்புங்கள் · Send church history</a></div>
-<h2>🇱🇰 எல்லா மறைமாவட்டங்களும்</h2><div class="dgrid" id="dgrid"></div>
+<div class="card"><b>📜 உங்கள் தேவாலய வரலாறு தெரியுமா?</b><p>வரலாறு + புகைப்படங்கள் அனுப்புங்கள். Admin சரிபார்த்த பின் செய்தி update card ஆக (புகைப்படம் + தலைப்பு + தேதி) தேவாலய / பங்குப் பக்கத்தில் வெளியிடப்படும்; card தொட்டால் முழு வரலாறும் திறக்கும். தானாக வெளியிடப்படாது.</p><a href="church-history.html" style="display:inline-block;background:var(--g);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">⛪ வரலாறு அனுப்புங்கள் · Send church history</a></div>
+<div id="histrecent"></div><h2>🇱🇰 எல்லா மறைமாவட்டங்களும்</h2><div class="dgrid" id="dgrid"></div>
 <div id="plist"></div><div id="detail"></div>
 <div class="card"><small>பங்கு எண்ணிக்கை மூலங்களில் குறிப்பிட்ட ஆண்டின்படி. பங்குப் பட்டியல் இன்னும் முழுமையாகாத மறைமாவட்டங்கள் “பட்டியல் சேர்க்கப்படுகிறது” எனக் குறிக்கப்பட்டுள்ளன — தவறான தகவல் போடப்படவில்லை. செய்தி/வீடியோ அந்தப் பங்கின் பெயர் தலைப்பில் இருந்தால் மட்டுமே அந்தப் பங்கின் கீழ் வரும்.</small></div>
 </section></main>
@@ -58,7 +59,7 @@ function pickParish(place){if(!place)return;curP=place;$('psel').value=place;cur
 function setTab(t){curTab=t;renderDetail()}
 async function renderDetail(){const x=groups(curD).find(g=>g[0].placeEn==curP);if(!x)return;const keys=[...new Set(x.flatMap(p=>p.searchKeys||[]))].filter(k=>k&&k.length>2&&!/Jaffna|Mannar|Trincomalee|Batticaloa|மறைமாவட்டம்/.test(k));
 let body='';
-if(curTab=='churches')body=`<p>இந்தப் பங்கில் உள்ளடங்கும் தேவாலயங்கள் / துணைப் பங்குகள்: <b>${x.length}</b></p>`+x.map(p=>`<div class="bk" tabindex="0" onclick="openChurch('${p.id}')"><span>⛪ <b>${esc(p.churchEn||p.placeEn)}</b><br><small>${esc(p.placeTa)} · ${esc(p.placeEn)}${p.status&&p.status.includes('incomplete')?' · ⚠️ பட்டியல் முழுமையில்லை':''}</small>${locLine(p)}</span><span>›</span></div>`).join('')+`<small>மூலம்: ${esc(x[0].source||'')}</small>`;
+if(curTab=='churches'){const hu=x.filter(p=>p.history||p.historyTa);body=(hu.length?`<h3>📰 சமீபத்திய வரலாற்று updates</h3>`+hu.map(p=>histCard(p)).join(''):'')+`<p>இந்தப் பங்கில் உள்ளடங்கும் தேவாலயங்கள் / துணைப் பங்குகள்: <b>${x.length}</b></p>`+x.map(p=>`<div class="bk" tabindex="0" onclick="openChurch('${p.id}')"><span>⛪ <b>${esc(p.churchEn||p.placeEn)}</b><br><small>${esc(p.placeTa)} · ${esc(p.placeEn)}${p.status&&p.status.includes('incomplete')?' · ⚠️ பட்டியல் முழுமையில்லை':''}</small>${locLine(p)}</span><span>›</span></div>`).join('')+`<small>மூலம்: ${esc(x[0].source||'')}</small>`;}
 else if(curTab=='news'){let a=[];try{a=getNews().filter(n=>(!n.status||n.status=='published')&&keys.some(k=>JSON.stringify(n).toLowerCase().includes(k.toLowerCase())))}catch(e){}
 body=a.length?a.map(n=>`<div class="card newscard" onclick="openNews(${getNews().indexOf(n)})"><b>${esc(n.title)}</b><p>${esc((n.text||'').slice(0,140))}…</p><small>${esc(n.date||'')}</small></div>`).join(''):`<div class="card">இந்தப் பங்குக்கு இன்னும் செய்திகள் இல்லை. பங்குச் செய்தி வந்ததும் இங்கே வரும்.</div>`}
 else{body='<div class="card">வீடியோ தேடுகிறது…</div>';$('detail').innerHTML=wrap(body);
@@ -72,7 +73,7 @@ async function openChurch(id){const p=PARISHES.find(x=>x.id==id);if(!p)return;cu
 const norm=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF ]/g,'').replace(/\s+/g,' ').trim();const churchFull=norm((p.churchEn||'')+' '+p.placeEn);const keys=[churchFull,norm(p.churchEn)].filter(k=>k.length>2);
 let news=[];try{news=getNews().filter(n=>(!n.status||n.status=='published')&&(n.cat=='church'||(n.cats||[]).includes('church'))&&(n.churchId==p.id||keys.some(k=>norm((n.churchEn||'')+' '+(n.place||'')).includes(k)||(n.churchKeys||[]).some(ck=>norm(ck)==churchFull||norm(ck)==norm(p.churchEn)))))}catch(e){}
 $('detail').innerHTML=`<div class="card"><button class="sh" onclick="renderDetail()">‹ ${esc(p.placeTa)} பங்குக்குத் திரும்பு</button><h2>⛪ ${esc(p.churchEn||p.placeEn)}</h2><p>${esc(p.placeTa)} · ${esc(p.placeEn)} · ${esc(p.dioceseTa||p.diocese)}${locLine(p)}</p>
-<h3>📜 வரலாறு · History</h3>${p.history||p.historyTa?`<p>${esc(p.historyTa||p.history)}</p><small>மூலம்: ${esc(p.historySource||p.source||'')}</small>`:`<p>இந்தத் தேவாலயத்தின் உறுதியான வரலாறு இன்னும் சேர்க்கப்படவில்லை.</p>`}
+<h3>📰 வரலாற்று update · History</h3>${p.history||p.historyTa?histCard(p):`<p>இந்தத் தேவாலயத்தின் உறுதியான வரலாறு இன்னும் சேர்க்கப்படவில்லை. வரலாறு அனுப்பினால் Admin சரிபார்த்து செய்தி update card ஆக இங்கே வெளியிடுவார்.</p>`}
 <p><a href="church-history.html?d=${encodeURIComponent(p.diocese)}&p=${encodeURIComponent(p.placeTa+' பங்கு · '+p.placeEn)}&c=${encodeURIComponent(p.churchEn||p.placeEn)}&loc=${encodeURIComponent(locOf(p))}" style="display:inline-block;background:var(--g);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">📜 இந்தத் தேவாலய வரலாறு / புகைப்படங்கள் அனுப்புங்கள்</a></p>
 <h3>📰 இந்தத் தேவாலயச் செய்திகள்</h3>${news.length?news.map(n=>`<div class="card newscard" onclick="openNews(${getNews().indexOf(n)})"><b>${esc(n.title)}</b><p>${esc((n.text||'').slice(0,140))}…</p></div>`).join(''):`<div class="card">இன்னும் செய்திகள் இல்லை.</div>`}
 <h3>🎬 இந்தத் தேவாலய வீடியோக்கள்</h3><div id="chvid" class="card">வீடியோ தேடுகிறது…</div></div>`;
@@ -80,5 +81,8 @@ $('detail').scrollIntoView({behavior:'smooth'});
 let v=[];try{v=(await feed('channel_id='+CH)).filter(t=>p.churchEn&&t[0].toLowerCase().includes(p.churchEn.replace(/ Church| Chapel| Shrine/gi,'').toLowerCase()))}catch(e){}
 const el=$('chvid');if(el)el.outerHTML=v.length?`<div class="grid">${v.map(t=>`<div class="mini">${tile(t[1],t[0],0)}<div class="t">${esc(t[0])}</div></div>`).join('')}</div>`:`<div class="card">இன்னும் வீடியோக்கள் இல்லை.</div>`}
 
-init();const u=new URLSearchParams(location.search);if(u.get('d')){pickDiocese(u.get('d'));if(u.get('p'))pickParish(u.get('p'))}
+function histCard(p,openFull){const t=p.historyTa||p.history||'';if(!t)return '';const title=p.historyTitle||((p.churchEn||p.placeEn)+' — வரலாறு');const img=p.historyImg||(p.historyPhotos&&p.historyPhotos[0]);return `<div class="card newscard histcard${openFull?' open':''}" onclick="this.classList.toggle('open')">${img?`<img src="${esc(img)}" alt="">`:`<div class="histph">⛪</div>`}<b>📜 ${esc(title)}</b><p class="histex">${esc(t.slice(0,160))}…</p><p class="histfull">${esc(t)}${p.historySource?`\n\nமூலம் · Source: ${esc(p.historySource)}`:''}</p><small>${esc(p.historyDate||'வரலாற்று update')} · ${esc(p.placeTa)} பங்கு · முழு வரலாறு ${openFull?'மூட':'படிக்க'} தொடவும் ›</small></div>`}
+function histRecent(){const el=$('histrecent');if(!el)return;const a=PARISHES.filter(p=>p.history||p.historyTa).sort((x,y)=>(y.historyDate||'').localeCompare(x.historyDate||'')).slice(0,5);el.innerHTML=a.length?`<h2>📰 சமீபத்திய தேவாலய வரலாற்று updates</h2>`+a.map(p=>histCard(p)).join(''):''}
+
+init();histRecent();const u=new URLSearchParams(location.search);if(u.get('d')){pickDiocese(u.get('d'));if(u.get('p'))pickParish(u.get('p'))}
 </script></body></html>
