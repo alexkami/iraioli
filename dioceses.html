@@ -30,6 +30,7 @@ select,input{width:100%;padding:13px;border:2px solid #ffd5de;border-radius:16px
 <label>பங்கு · Parish<select id="psel" onchange="pickParish(this.value)"><option value="">முதலில் மறைமாவட்டம் தேர்ந்தெடுங்கள்</option></select></label>
 <input id="q" placeholder="🔍 பங்கு / இடம் தேடுங்கள் · Search parish / place" oninput="renderParishes()">
 </div>
+<div class="card"><b>📜 உங்கள் தேவாலய வரலாறு தெரியுமா?</b><p>வரலாறு + புகைப்படங்கள் அனுப்புங்கள். Admin சரிபார்த்த பின் அந்தத் தேவாலயப் பக்கத்தில் வெளியிடப்படும்.</p><a href="church-history.html" style="display:inline-block;background:var(--g);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">⛪ வரலாறு அனுப்புங்கள் · Send church history</a></div>
 <h2>🇱🇰 எல்லா மறைமாவட்டங்களும்</h2><div class="dgrid" id="dgrid"></div>
 <div id="plist"></div><div id="detail"></div>
 <div class="card"><small>பங்கு எண்ணிக்கை மூலங்களில் குறிப்பிட்ட ஆண்டின்படி. பங்குப் பட்டியல் இன்னும் முழுமையாகாத மறைமாவட்டங்கள் “பட்டியல் சேர்க்கப்படுகிறது” எனக் குறிக்கப்பட்டுள்ளன — தவறான தகவல் போடப்படவில்லை. செய்தி/வீடியோ அந்தப் பங்கின் பெயர் தலைப்பில் இருந்தால் மட்டுமே அந்தப் பங்கின் கீழ் வரும்.</small></div>
@@ -66,12 +67,13 @@ body=v.length?`<div class="grid">${v.map(t=>`<div class="mini">${tile(t[1],t[0],
 $('detail').innerHTML=wrap(body);
 function wrap(b){return `<div class="card"><h2>⛪ ${esc(x[0].placeTa)} பங்கு · ${esc(x[0].placeEn)}</h2><p>${esc(x[0].dioceseTa||curD)}</p>
 <div class="ftabs"><button class="ftab ${curTab=='churches'?'on':''}" onclick="setTab('churches')">⛪ தேவாலயங்கள் / துணைப் பங்குகள்</button><button class="ftab ${curTab=='news'?'on':''}" onclick="setTab('news')">📰 செய்திகள்</button><button class="ftab ${curTab=='videos'?'on':''}" onclick="setTab('videos')">🎬 வீடியோக்கள்</button></div>${b}
-<div class="row"><button class="sh" onclick="sh('dioceses')">பகிர் · Share</button></div></div>`}}
+<div class="row"><button class="sh" onclick="sh('dioceses')">பகிர் · Share</button><a class="sh" style="text-decoration:none" href="church-history.html?d=${encodeURIComponent(curD)}&p=${encodeURIComponent(x[0].placeTa+' பங்கு · '+x[0].placeEn)}">📜 இந்தப் பங்கின் தேவாலய வரலாறு அனுப்பு</a></div></div>`}}
 async function openChurch(id){const p=PARISHES.find(x=>x.id==id);if(!p)return;curChurch=id;curD=p.diocese;curP=p.placeEn;
 const norm=x=>(x||'').toLowerCase().replace(/[^a-z0-9\u0B80-\u0BFF ]/g,'').replace(/\s+/g,' ').trim();const churchFull=norm((p.churchEn||'')+' '+p.placeEn);const keys=[churchFull,norm(p.churchEn)].filter(k=>k.length>2);
 let news=[];try{news=getNews().filter(n=>(!n.status||n.status=='published')&&(n.cat=='church'||(n.cats||[]).includes('church'))&&(n.churchId==p.id||keys.some(k=>norm((n.churchEn||'')+' '+(n.place||'')).includes(k)||(n.churchKeys||[]).some(ck=>norm(ck)==churchFull||norm(ck)==norm(p.churchEn)))))}catch(e){}
 $('detail').innerHTML=`<div class="card"><button class="sh" onclick="renderDetail()">‹ ${esc(p.placeTa)} பங்குக்குத் திரும்பு</button><h2>⛪ ${esc(p.churchEn||p.placeEn)}</h2><p>${esc(p.placeTa)} · ${esc(p.placeEn)} · ${esc(p.dioceseTa||p.diocese)}${locLine(p)}</p>
 <h3>📜 வரலாறு · History</h3>${p.history||p.historyTa?`<p>${esc(p.historyTa||p.history)}</p><small>மூலம்: ${esc(p.historySource||p.source||'')}</small>`:`<p>இந்தத் தேவாலயத்தின் உறுதியான வரலாறு இன்னும் சேர்க்கப்படவில்லை.</p>`}
+<p><a href="church-history.html?d=${encodeURIComponent(p.diocese)}&p=${encodeURIComponent(p.placeTa+' பங்கு · '+p.placeEn)}&c=${encodeURIComponent(p.churchEn||p.placeEn)}&loc=${encodeURIComponent(locOf(p))}" style="display:inline-block;background:var(--g);color:#fff;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none">📜 இந்தத் தேவாலய வரலாறு / புகைப்படங்கள் அனுப்புங்கள்</a></p>
 <h3>📰 இந்தத் தேவாலயச் செய்திகள்</h3>${news.length?news.map(n=>`<div class="card newscard" onclick="openNews(${getNews().indexOf(n)})"><b>${esc(n.title)}</b><p>${esc((n.text||'').slice(0,140))}…</p></div>`).join(''):`<div class="card">இன்னும் செய்திகள் இல்லை.</div>`}
 <h3>🎬 இந்தத் தேவாலய வீடியோக்கள்</h3><div id="chvid" class="card">வீடியோ தேடுகிறது…</div></div>`;
 $('detail').scrollIntoView({behavior:'smooth'});
